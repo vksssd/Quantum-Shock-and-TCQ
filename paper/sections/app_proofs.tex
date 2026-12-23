@@ -1,0 +1,39 @@
+\section{Formal Proofs}\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:infidelity}]
+By definition, $d_x=\arccos\sqrt{F_x}\in[0,\pi/2]$, whence $1-F_x=\sin^2 d_x$. Since $\sin d_x$ is concave on $[0,\pi/2]$, $(2/\pi)d_x\leq\sin d_x\leq d_x$. Squaring and averaging over $x$ gives Eq.~\eqref{eq:infidelity_equivalence}. For density operators $\rho_x$ and $\sigma_x$, $1-F_{\rm U}(\rho_x,\sigma_x)=\sin^2\abures(\rho_x,\sigma_x)$ yields the identical universal factor $\pi^2/4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:observable}]
+Set $\rho=\rho_x(\bm\theta)$ and $\sigma=\rho_x(\bm\phi)$. The Fuchs--van de Graaf inequality gives $D_x\leq\sqrt{1-F_{\rm U}(\rho_x(\bm\theta),\rho_x(\bm\phi))}=\sin A_x$ \cite{fuchs1999,nielsen2010}. Let $c=[\lambda_{\max}(O)+\lambda_{\min}(O)]/2$. Since $\operatorname{Tr}(\rho-\sigma)=0$, trace-norm/operator-norm duality gives
+\[
+|\operatorname{Tr}[O(\rho-\sigma)]|
+=|\operatorname{Tr}[(O-cI)(\rho-\sigma)]|
+\leq\frac{1}{2}\operatorname{osc}(O)\|\rho-\sigma\|_1
+=\operatorname{osc}(O)D_x.
+\]
+Combining $L$-Lipschitz continuity of $g$, $D_x\leq\sin A_x$, and $\sin A_x\leq A_x$ establishes Eq.~\eqref{eq:pointwise_bound}. Applying Cauchy--Schwarz ($\mathbb E A_x\leq\sqrt{\mathbb E A_x^2}$) proves Eq.~\eqref{eq:mean_bound}, and squaring Eq.~\eqref{eq:pointwise_bound} and averaging proves Eq.~\eqref{eq:mse_bound}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:margin}]
+Outside the event $\{m_{\bm\theta}<a\}$, reversing $h_{\bm\theta}(x)=\mathbf 1\{s_{\bm\theta}(x)\geq b\}$ requires $|s_{\bm\theta}-s_{\bm\phi}|\geq a$. Applying the union bound, Markov's inequality to the squared score displacement $|s_{\bm\theta}-s_{\bm\phi}|^2$, Eq.~\eqref{eq:mse_bound}, and the trivial probability upper bound $1$ gives Eq.~\eqref{eq:margin_distribution}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:shots}]
+A projective measurement of $O$ has outcomes in $[\lambda_{\min}(O),\lambda_{\max}(O)]$. Hence its single-shot variance is at most $\operatorname{osc}^2(O)/4$, and the conditional mean-square error of the $M$-shot sample mean satisfies $\mathbb E_{\rm shot}|z_\sigma-\widehat z_\sigma|^2\leq\operatorname{osc}^2(O)/(4M)$. By $L$-Lipschitz continuity of $g$ and Minkowski's inequality in $L^2(\mathbb P_x\otimes\mathbb P_{\rm shot})$,
+\begin{align*}
+\|s_\rho-\widehat s_\sigma\|_2
+&\leq\|s_\rho-s_\sigma\|_2+\|s_\sigma-\widehat s_\sigma\|_2 \\
+&\leq L\|z_\rho-z_\sigma\|_2+L\|z_\sigma-\widehat z_\sigma\|_2 \\
+&\leq L\operatorname{osc}(O)\left(\sqrt{\gammab(\rho,\sigma)}+\frac{1}{2\sqrt M}\right),
+\end{align*}
+proving Eq.~\eqref{eq:shot_rms}. The margin statement Eq.~\eqref{eq:shot_margin} follows from the same union-bound and squared-Markov argument as Corollary~\ref{cor:margin}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:coordinate_bound}]
+Connect $\bm\theta$ to $\bm\phi$ by changing one coordinate at a time along its shortest circular arc of length $|\delta_i|$. Writing the circuit around gate $i$ as $U=U_{>i}e^{-i\theta_i P_i/2}U_{<i}$, the Fubini--Study speed along coordinate $i$ equals the standard deviation of the conjugated generator $U_{>i}(P_i/2)U_{>i}^\dagger$, which is at most $\|P_i/2\|_\infty=1/2$. The length of this piecewise path is therefore at most $\frac{1}{2}\sum_{i=1}^N|\delta_i|$, and geodesic distance cannot exceed path length, establishing Eq.~\eqref{eq:coordinate_state_bound}. Nearest uniform projection gives $|\delta_i|\leq\pi/K$ for $Q$ and $\dsone(\theta_i,\widehat Q_i(\theta_i))\leq\pi/K+\varepsilon_{\rm tie}$ for $\widehat Q$; squaring and capping at the universal projective diameter $\dfs^2\leq\pi^2/4$ establishes Eqs.~\eqref{eq:uniform_global_bound} and~\eqref{eq:numerical_uniform_bound}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:relaxation}]
+Let $e_s=\wrap_{[-\pi,\pi)}(\theta_i^{(s)}-c_i^\star)$. Exact nearest projection satisfies $|e_0|\leq\pi/K$. The update follows the selected shortest circular arc and satisfies $e_{s+1}=(1-\alpha)e_s$ without leaving the selected closed Voronoi cell; after one positive step ($\alpha>0$), an initial boundary tie fixed by the lowest-index rule lies strictly in the cell interior. Induction over $s=0,\ldots,S-1$ proves both claims.
+\end{proof}

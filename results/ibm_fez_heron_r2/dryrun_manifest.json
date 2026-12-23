@@ -1,0 +1,54 @@
+[
+  {
+    "stage": "stage1",
+    "kind": "dep",
+    "dataset": "mnist_3_6",
+    "n": 4,
+    "K": 8,
+    "method": "Continuous",
+    "sample_idx": 7,
+    "y_true": -1.0,
+    "ideal_z0": -0.07092010974884033,
+    "phys_q0": 86,
+    "dryrun_z0": 0.0234375
+  },
+  {
+    "stage": "stage1",
+    "kind": "dep",
+    "dataset": "mnist_3_6",
+    "n": 20,
+    "K": 8,
+    "method": "T-CQ",
+    "sample_idx": 108,
+    "y_true": 1.0,
+    "ideal_z0": 0.3774075508117676,
+    "phys_q0": 90,
+    "dryrun_z0": 0.2578125
+  },
+  {
+    "stage": "stage2",
+    "kind": "dep",
+    "dataset": "digits_3_8",
+    "n": 12,
+    "K": 4,
+    "method": "Circular-PTQ",
+    "sample_idx": 33,
+    "y_true": 1.0,
+    "ideal_z0": 0.0,
+    "phys_q0": 126,
+    "dryrun_z0": 0.046875
+  },
+  {
+    "stage": "stage3_cal",
+    "kind": "cal_1",
+    "dataset": "cal",
+    "n": 1,
+    "K": 0,
+    "method": "cal",
+    "sample_idx": 1,
+    "y_true": -1.0,
+    "ideal_z0": -1.0,
+    "phys_q0": 126,
+    "dryrun_z0": -1.0
+  }
+]

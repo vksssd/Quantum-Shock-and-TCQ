@@ -1,0 +1,87 @@
+\section{Train-Time Constrained Quantization}\label{tcq}
+
+\subsection{Codebook-Aligned Hardening}\label{sec:hardening}
+Let $T\geq 2$ and index training epochs by $t\in\{0,\ldots,T-1\}$. Choosing a warm-up fraction $\tau$, ramp rate $r$, and terminal penalty weight $\lambda_{\max}$ satisfying
+\begin{equation*}
+\begin{aligned}
+0\leq\tau&<\frac{T-1}{T},\qquad
+t_{\rm h}=\lfloor\tau T\rfloor\in\{0,\ldots,T-2\},\\
+r&>0,\qquad \lambda_{\max}\geq 0,
+\end{aligned}
+\end{equation*}
+T-CQ minimizes the time-varying objective
+\begin{equation}
+\mathcal L_t(\bm\theta)=\mathcal L_{\rm task}(\bm\theta)+\lambda_t\mathcal L_{\rm geom}(\bm\theta),
+\label{eq:tcq_loss}
+\end{equation}
+where $\lambda_t=0$ for $t<t_{\rm h}$ and, during the hardening phase $t_{\rm h}\leq t\leq T-1$,
+\begin{equation}
+\lambda_t=\lambda_{\max}\frac{1-e^{-ru_t}}{1-e^{-r}},
+\qquad
+u_t=\frac{t-t_{\rm h}}{T-1-t_{\rm h}}.
+\label{eq:normalized_schedule}
+\end{equation}
+Because $T-1-t_{\rm h}\geq 1$ and $r>0$, every denominator is strictly nonzero, ensuring $\lambda_{t_{\rm h}}=0$ and $\lambda_{T-1}=\lambda_{\max}$. The normalized exponential ramp recovers the linear schedule in the limit $r\to 0^+$, while positive $r$ concentrates penalty growth early in the hardening window and tapers smoothly into $\lambda_{\max}$ without altering $t_{\rm h}$ or the terminal weight.
+
+For phase offsets $\phi_i\in\mathbb R$ understood modulo $2\pi$, T-CQ pairs this schedule with the periodic alignment potential
+\begin{equation}
+\mathcal L_{\rm geom}(\bm\theta)
+=\frac1N\sum_{i=1}^{N}\sin^2\!\left[\frac{K}{2}(\theta_i-\phi_i)\right].
+\label{eq:regularizer}
+\end{equation}
+Each scalar summand attains exactly $K$ zero-valued minima on $S^1$, producing the product zero set
+\begin{equation}
+\begin{aligned}
+\mathcal W_{K,i}(\phi_i)&=\left\{\wrap_{[-\pi,\pi)}\!\left(\phi_i+\frac{2\pi j}{K}\right):\; j=0,\ldots,K-1\right\},\\
+\mathcal Z_K(\bm\phi)&=\prod_{i=1}^{N}\mathcal W_{K,i}(\phi_i),\qquad |\mathcal Z_K(\bm\phi)|=K^N.
+\end{aligned}
+\label{eq:regularizer_minima}
+\end{equation}
+Differentiating Eq.~\eqref{eq:regularizer} yields the coordinate gradient scale and well-bottom curvature:
+\begin{equation}
+\frac{\partial\mathcal L_{\rm geom}}{\partial\theta_i}
+=\frac{K}{2N}\sin[K(\theta_i-\phi_i)],\qquad
+\left.\frac{\partial^2\mathcal L_{\rm geom}}{\partial\theta_i^2}\right|_{\bm\theta\in\mathcal Z_K}
+=\frac{K^2}{2N}.
+\label{eq:regularizer_scaling}
+\end{equation}
+At a fixed terminal weight $\lambda_{\max}$, varying $K$ modifies both the quantization grid spacing and the regularizer's gradient and curvature scales ($\propto K$ and $\propto K^2$, respectively), an interplay that we isolate explicitly in Section~\ref{results} using curvature-normalized scaling ($\lambda_{\max}(K)=\lambda_{\max}^{(8)}(8/K)^2$). Because $\mathcal L_{\rm task}$ remains active under finite $\lambda_t$, minimizers of Eq.~\eqref{eq:tcq_loss} need not lie exactly on $\mathcal Z_K(\bm\phi)$; all primary experiments fix $\phi_i=0$ so that every potential well coincides with the uniform phase-zero codebook in Eq.~\eqref{eq:codebook} (Fig.~\ref{fig:method}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_method_submission.png}
+\caption{T-CQ periodic penalty geometry and delayed hardening schedule. Left: the $K$ periodic wells of $\mathcal L_{\rm geom}$ for one coordinate coincide exactly with the phase-zero deployment codebook. Right: $\lambda_t=0$ preserves unconstrained task optimization through epoch $t_{\rm h}=\lfloor\tau T\rfloor$, after which the normalized exponential ramp rises smoothly to $\lambda_{\max}$ at the final epoch.}
+\label{fig:method}
+\end{figure*}
+
+At each epoch $t\geq t_{\rm h}$, the raw checkpoint is hard-projected via $\widehat Q$ and evaluated on validation data. Checkpoints are ranked lexicographically by: (i) highest hard-deployed validation accuracy (rounded to 7 decimal places), (ii) lowest hard-deployed validation MSE (7 decimal places), (iii) smallest mean circular distance to the codebook (12 decimal places), and (iv) earliest epoch, with ties across schedule candidates resolved by their declared order in Eq.~\eqref{eq:tcq_grid}. Rounding defines deterministic tie buckets that suppress sub-resolution noise while remaining sensitive to floating-point execution differences near bucket boundaries (analyzed in Appendix~\ref{app:audit}). Held-out test data are evaluated only once after validation selection.
+
+\subsection{Optional Fixed-Target Circular Relaxation and Deployment Procedure}\label{sec:relaxation}
+Hardware control interfaces that update analog or DAC registers incrementally rather than snapping immediately can step each coordinate toward its selected codeword while preserving exact codeword invariance. For $S\in\mathbb N_0$, step rate $0<\alpha\leq 1$, and fixed initial target $c_i^\star=Q_i(\theta_i^{(0)})$, define the geodesic contraction iterates
+\begin{equation}
+\begin{aligned}
+a_i^{(s)}&=\wrap_{[-\pi,\pi)}(c_i^\star-\theta_i^{(s)}),\\
+\theta_i^{(s+1)}&=\wrap_{[-\pi,\pi)}\!\left(\theta_i^{(s)}+\alpha a_i^{(s)}\right),
+\quad s=0,\ldots,S-1.
+\end{aligned}
+\label{eq:relaxation}
+\end{equation}
+
+\begin{lemma}[Relaxation preserves the exact nearest codeword]\label{lem:relaxation}
+For the uniform codebook and exact quantizer Eq.~\eqref{eq:quantizer},
+\begin{equation}
+\dsone(\theta_i^{(S)},c_i^\star)=(1-\alpha)^S\dsone(\theta_i^{(0)},c_i^\star),
+\label{eq:relaxation_bound}
+\end{equation}
+and $Q_i(\theta_i^{(S)})=c_i^\star$. At an exact initial Voronoi tie, the lowest-index rule fixes $c_i^\star$, and every $\alpha>0$ moves the first iterate strictly into that codeword's cell.
+\end{lemma}
+
+Choosing $\alpha=0.5$ and $S=3$ contracts every residual circular distance to $1/8$ of its initial value---yielding an $\approx 64\times$ reduction in quadratic local Quantum Shock without altering any exact exported codeword (Lemma~\ref{lem:relaxation}, proved in Appendix~\ref{app:proofs}). Crucially, because \texttt{T-CQ-Relax} slashes $\gammaloc$ by $\approx 64\times$ while leaving the exported hard circuit and its held-out test performance strictly unchanged, this result demonstrates that local shock is a transition-dependent diagnostic rather than a standalone measure of deployed-model quality. Unless explicitly labeled \texttt{T-CQ-Relax}, all primary, extended, and hardware T-CQ evaluations export the validation-selected checkpoint directly via $\widehat Q$ without relaxation, isolating train-time periodic contraction from post-selection coordinate stepping.
+
+In operational summary, T-CQ proceeds in four steps:
+\begin{enumerate}
+\item Initialize the variational circuit parameters, Adam optimizer state, and phase-zero $K$-level codebook $\mathcal C_K$.
+\item For $t=0,\ldots,T-1$, evaluate $\lambda_t$ from Eq.~\eqref{eq:normalized_schedule}, update parameters under Eq.~\eqref{eq:tcq_loss}, and for $t\geq t_{\rm h}$ hard-project via $\widehat Q$ to update the lexicographic validation ranking.
+\item Retain the validation-selected raw checkpoint; interfaces requiring stepped control transitions may optionally apply Eq.~\eqref{eq:relaxation}.
+\item Export the deterministic quantized circuit $\widehat Q(\bm\theta)$ and evaluate the held-out test set or physical QPU workload once.
+\end{enumerate}

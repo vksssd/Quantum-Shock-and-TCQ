@@ -1,0 +1,41 @@
+\begin{table}[t]
+\caption{Four-qubit noiseless statevector codebook-resolution and penalty-geometry sweep across $K\in\{4,8,16\}$ over ten matched seeds (test mean $\pm$ sample SD; $\gamma_{\mathrm{map}}$ in $\mathrm{rad}^2$). For \texttt{Circular-PTQ} and \texttt{T-CQ}, $\gamma_{\mathrm{map}}=\gamma_{\mathrm{loc}}$; for \texttt{STE-QAT}, $\gamma_{\mathrm{map}}$ measures latent-to-export state displacement.}
+\label{tab:resolution}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+{\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll ccc @{}}
+\toprule
+Dataset & Method & $K=4$ & $K=8$ & $K=16$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Test accuracy}} \\
+\midrule
+Two Moons & Circular-PTQ & $0.786\pm0.130$ & $0.826\pm0.045$ & $0.866\pm0.050$ \\
+ & STE-QAT & $0.698\pm0.102$ & $0.798\pm0.092$ & $0.840\pm0.066$ \\
+ & T-CQ & $0.832\pm0.053$ & $0.820\pm0.044$ & $0.870\pm0.063$ \\
+\cmidrule(lr){2-5}
+Iris & Circular-PTQ & $0.896\pm0.085$ & $0.944\pm0.060$ & $0.976\pm0.028$ \\
+ & STE-QAT & $0.852\pm0.108$ & $0.952\pm0.037$ & $0.976\pm0.028$ \\
+ & T-CQ & $0.856\pm0.105$ & $0.960\pm0.038$ & $0.976\pm0.028$ \\
+\cmidrule(lr){2-5}
+MNIST 3 vs. 6 & Circular-PTQ & $0.946\pm0.033$ & $0.952\pm0.025$ & $0.966\pm0.021$ \\
+ & STE-QAT & $0.838\pm0.184$ & $0.952\pm0.033$ & $0.970\pm0.029$ \\
+ & T-CQ & $0.946\pm0.033$ & $0.956\pm0.025$ & $0.968\pm0.033$ \\
+\midrule
+\multicolumn{5}{@{}l}{$\boldsymbol{\gamma_{\mathrm{map}}}$} \\
+\midrule
+Two Moons & Circular-PTQ & $0.3817\pm0.1698$ & $0.1428\pm0.0501$ & $0.0331\pm0.0150$ \\
+ & STE-QAT & $0.5580\pm0.0981$ & $0.1978\pm0.0495$ & $0.0415\pm0.0116$ \\
+ & T-CQ & $0.0251\pm0.0228$ & $0.0110\pm0.0213$ & $0.0053\pm0.0088$ \\
+\cmidrule(lr){2-5}
+Iris & Circular-PTQ & $0.4604\pm0.1232$ & $0.1281\pm0.0533$ & $0.0403\pm0.0105$ \\
+ & STE-QAT & $0.6398\pm0.1183$ & $0.1965\pm0.0603$ & $0.0620\pm0.0174$ \\
+ & T-CQ & $0.1985\pm0.1661$ & $0.0294\pm0.0518$ & $0.0041\pm0.0062$ \\
+\cmidrule(lr){2-5}
+MNIST 3 vs. 6 & Circular-PTQ & $0.3620\pm0.1027$ & $0.1153\pm0.0444$ & $0.0308\pm0.0139$ \\
+ & STE-QAT & $0.7426\pm0.1775$ & $0.1894\pm0.0284$ & $0.0565\pm0.0107$ \\
+ & T-CQ & $0.0208\pm0.0160$ & $0.0104\pm0.0134$ & $0.0075\pm0.0147$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}

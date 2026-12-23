@@ -1,0 +1,59 @@
+{
+  "dataset": "mnist_3_6",
+  "n": 16,
+  "K": 8,
+  "split_tag": "mnist600_pca16",
+  "methods": {
+    "Continuous": {
+      "noiseless_test_acc": 0.9866666666666667,
+      "gamma_map": 0.0,
+      "gamma_ref": 0.0
+    },
+    "Circular-PTQ": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.36125829815864563,
+      "gamma_ref": 0.36125829815864563
+    },
+    "Euclidean-PTQ": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.5737465620040894,
+      "gamma_ref": 0.5737465620040894
+    },
+    "Prior-CKM-PTQ": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.6923207640647888,
+      "gamma_ref": 0.6923207640647888
+    },
+    "STE-QAT-11": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.415842741727829,
+      "gamma_ref": 0.45488718152046204
+    },
+    "SinReQ-tau0": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.005767140071839094,
+      "gamma_ref": 2.3621277809143066
+    },
+    "Bhattacharjee-StochQAT": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.6558631658554077,
+      "gamma_ref": 1.939659833908081
+    },
+    "NI-QAT": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.3948834240436554,
+      "gamma_ref": 1.7927134037017822
+    },
+    "T-CQ": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.00522950291633606,
+      "gamma_ref": 0.45488718152046204
+    },
+    "T-CQ-Relax": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 8.399703801842406e-05,
+      "gamma_ref": 0.45488718152046204
+    }
+  },
+  "elapsed_train_s": 841.4703939999454
+}

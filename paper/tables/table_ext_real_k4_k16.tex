@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\caption{Extended real-dataset resolution sweep at $K=4$ and $K=16$ ($n=4$, strict train-fold PCA-4) on Breast Cancer ($569$ samples; $340/86/143$ split), MNIST 3 vs.\ 6 ($1{,}000$ samples; $600/150/250$ split), and UCI Optical Digits 3 vs.\ 8 ($357$ samples; $213/54/90$ split) over ten matched seeds (noiseless statevector accuracy mean $\pm$ sample SD and $\gamma_{\mathrm{map}}$ in $\mathrm{rad}^2$).}
+\label{tab:ext_real_k4_k16}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+{\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll cccc @{}}
+\toprule
+ & & \multicolumn{2}{c}{$K=4$} & \multicolumn{2}{c}{$K=16$} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+Dataset & Method & Acc. & $\gamma_{\mathrm{map}}$ & Acc. & $\gamma_{\mathrm{map}}$ \\
+\midrule
+Breast Cancer & Circular-PTQ & $0.734\pm0.045$ & $0.4842$ & $0.893\pm0.036$ & $0.0416$ \\
+ & Euclidean-PTQ & $0.723\pm0.091$ & $0.7538$ & $0.894\pm0.036$ & $0.0480$ \\
+ & STE-QAT-11 & $0.724\pm0.062$ & $0.5193$ & $0.927\pm0.023$ & $0.0501$ \\
+ & T-CQ & $0.741\pm0.053$ & $0.0550$ & $0.895\pm0.043$ & $0.0032$ \\
+ & T-CQ-Relax & $0.741\pm0.053$ & $0.0009$ & $0.895\pm0.043$ & $0.0001$ \\
+\midrule
+MNIST 3 vs. 6 (1k) & Circular-PTQ & $0.886\pm0.248$ & $0.4227$ & $0.968\pm0.012$ & $0.0313$ \\
+ & Euclidean-PTQ & $0.605\pm0.322$ & $0.7698$ & $0.964\pm0.019$ & $0.0431$ \\
+ & STE-QAT-11 & $0.965\pm0.013$ & $0.4435$ & $0.971\pm0.014$ & $0.0481$ \\
+ & T-CQ & $0.965\pm0.014$ & $0.0032$ & $0.968\pm0.010$ & $0.0005$ \\
+ & T-CQ-Relax & $0.965\pm0.014$ & $0.0000$ & $0.968\pm0.010$ & $0.0000$ \\
+\midrule
+UCI Digits 3 vs. 8 & Circular-PTQ & $0.926\pm0.025$ & $0.4639$ & $0.927\pm0.028$ & $0.0291$ \\
+ & Euclidean-PTQ & $0.753\pm0.217$ & $0.7521$ & $0.930\pm0.030$ & $0.0438$ \\
+ & STE-QAT-11 & $0.926\pm0.025$ & $0.4834$ & $0.936\pm0.024$ & $0.0428$ \\
+ & T-CQ & $0.926\pm0.025$ & $0.0464$ & $0.936\pm0.025$ & $0.0013$ \\
+ & T-CQ-Relax & $0.926\pm0.025$ & $0.0007$ & $0.936\pm0.025$ & $0.0000$ \\
+\bottomrule
+\end{tabular*}}
+\end{table*}

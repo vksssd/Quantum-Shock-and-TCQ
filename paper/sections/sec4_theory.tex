@@ -1,0 +1,96 @@
+\section{Robustness Theory}\label{robustness}
+
+Deployment reliability depends on whether finite-resolution export preserves measurable expectation values and discrete classification decisions across real inputs and finite-shot hardware readout. Consider a variational model whose scalar decision score arises from a Hermitian observable expectation followed by an $L$-Lipschitz classical post-processing map $g$,
+\begin{equation}
+z_{\bm\theta}(x)=\operatorname{Tr}[O\rho_x(\bm\theta)],\qquad
+s_{\bm\theta}(x)=g(z_{\bm\theta}(x)),
+\label{eq:score}
+\end{equation}
+where $\operatorname{osc}(O)=\lambda_{\max}(O)-\lambda_{\min}(O)$ denotes the spectral width of $O$; for our $Z_0$ classifier readout with identity map $g(z)=z$, $\operatorname{osc}(O)=2$ and $L=1$. Writing $A_x=\abures(\rho_x(\bm\theta),\rho_x(\bm\phi))$ for the input-wise Bures angle and $D_x=\frac12\|\rho_x(\bm\theta)-\rho_x(\bm\phi)\|_1$ for the trace distance between pre- and post-deployment states (reducing to $d_x$ and $\gamma(\bm\theta,\bm\phi)$ on pure states), Theorem~\ref{thm:observable} proves that mixed-state Bures Quantum Shock uniformly controls pointwise, first-moment, and mean-square score shifts for every bounded observable.
+
+\begin{theorem}[Quantum-Shock observable bounds]\label{thm:observable}
+For any checkpoints $\bm\theta,\bm\phi$ and every input $x$,
+\begin{equation}
+|s_{\bm\theta}(x)-s_{\bm\phi}(x)|
+\leq L\operatorname{osc}(O)D_x
+\leq L\operatorname{osc}(O)\sin A_x
+\leq L\operatorname{osc}(O)A_x,
+\label{eq:pointwise_bound}
+\end{equation}
+and consequently, over the evaluation distribution,
+\begin{align}
+\mathbb E_x|s_{\bm\theta}-s_{\bm\phi}|
+&\leq L\operatorname{osc}(O)\sqrt{\gammab(\bm\theta,\bm\phi)},
+\label{eq:mean_bound}\\
+\mathbb E_x|s_{\bm\theta}-s_{\bm\phi}|^2
+&\leq L^2\operatorname{osc}^2(O)\gammab(\bm\theta,\bm\phi).
+\label{eq:mse_bound}
+\end{align}
+\end{theorem}
+
+Theorem~\ref{thm:observable} (proved in Appendix~\ref{app:proofs}) combines trace-norm/operator-norm duality on the zero-trace difference $\rho_x(\bm\theta)-\rho_x(\bm\phi)$ with the Fuchs--van de Graaf inequality $D_x\leq\sin A_x$ \cite{fuchs1999,nielsen2010}. Equation~\eqref{eq:mse_bound} shows that the mean-square displacement of any bounded observable scales linearly with $\gammab(\bm\theta,\bm\phi)$, establishing Quantum Shock as a direct bound on worst-case expectation degradation. Fixing a classification threshold $b\in\mathbb R$, hard predictions $h_{\bm\theta}(x)=\mathbf 1\{s_{\bm\theta}(x)\geq b\}$, and decision margins $m_{\bm\theta}(x)=|s_{\bm\theta}(x)-b|$, Markov's inequality converts mean-square score control into a predictive stability guarantee.
+
+\begin{corollary}[Margin-distribution stability]\label{cor:margin}
+For every margin cutoff $a>0$,
+\begin{equation}
+\Pr[h_{\bm\theta}\neq h_{\bm\phi}]
+\leq\min\!\left\{1,\;\Pr[m_{\bm\theta}<a]+\frac{L^2\operatorname{osc}^2(O)}{a^2}\gammab(\bm\theta,\bm\phi)\right\},
+\label{eq:margin_distribution}
+\end{equation}
+where the first term vanishes at $a=m$ if $m_{\bm\theta}(x)\geq m>0$ almost surely.
+\end{corollary}
+
+Corollary~\ref{cor:margin} guarantees label consistency relative to the reference classifier whenever margins dominate the root-mean-square observable perturbation. Because physical quantum hardware estimates expectations from finite measurement samples rather than exact traces, let $\{\rho_x\}$ denote a reference state family with exact score $s_\rho(x)=g(\operatorname{Tr}[O\rho_x])$ and let $\{\sigma_x\}$ denote the deployed (possibly noisy) state family measured with $M\geq 1$ independent projective shots of $O$. Writing $\widehat z_\sigma(x)$ for the $M$-shot sample mean and $\widehat s_\sigma(x)=g(\widehat z_\sigma(x))$, Minkowski's inequality in $L^2(\mathbb P_x\otimes\mathbb P_{\rm shot})$ yields an additive standard-deviation composition between coherent state shock and statistical shot noise.
+
+\begin{corollary}[Finite-shot deployment stability]\label{cor:shots}
+With expectation over inputs and independent shots,
+\begin{equation}
+\left(\mathbb E_{x,{\rm shot}}|s_\rho-\widehat s_\sigma|^2\right)^{1/2}
+\leq L\operatorname{osc}(O)\left(\sqrt{\gammab(\rho,\sigma)}+\frac{1}{2\sqrt M}\right).
+\label{eq:shot_rms}
+\end{equation}
+If $h_\rho=\mathbf 1\{s_\rho\geq b\}$, $\widehat h_\sigma=\mathbf 1\{\widehat s_\sigma\geq b\}$, and $m_\rho=|s_\rho-b|$, then for every $a>0$,
+\begin{equation}
+\Pr[h_\rho\neq\widehat h_\sigma]
+\leq\min\!\left\{1,\;\Pr[m_\rho<a]+\frac{L^2\operatorname{osc}^2(O)}{a^2}\left(\sqrt{\gammab(\rho,\sigma)}+\frac{1}{2\sqrt M}\right)^2\right\}.
+\label{eq:shot_margin}
+\end{equation}
+\end{corollary}
+
+For our $Z_0$ readout ($\operatorname{osc}(O)=2$, $L=1$), Corollary~\ref{cor:shots} specializes to the finite-shot root-mean-square bound $2\sqrt{\gammab}+M^{-1/2}$. Both finite-shot bounds and noisy hardware Bures-shock generalizations are verified experimentally in Section~\ref{results} across Qiskit Aer shot sweeps, \texttt{FakeManilaV2} and \texttt{FakeKolkataV2} emulations, and physical IBM Heron (\texttt{ibm\_fez}) executions. To also relate parameter-space codebook spacing to projective state displacement as parameter dimension $N$ and codebook size $K$ vary, integrating the Fubini--Study speed along coordinate-wise shortest circular arcs yields Proposition~\ref{prop:coordinate_bound}.
+
+\begin{proposition}[Coordinate-to-state bound]\label{prop:coordinate_bound}
+Assume each coordinate $\theta_i$ occurs once in a Pauli rotation $e^{-i\theta_i P_i/2}$ and let $\delta_i=\wrap_{[-\pi,\pi)}(\phi_i-\theta_i)$. Then, for every $x$,
+\begin{equation}
+\dfs(\psi(x;\bm\theta),\psi(x;\bm\phi))\leq\frac12\sum_{i=1}^N|\delta_i|,
+\label{eq:coordinate_state_bound}
+\end{equation}
+and for projection onto the uniform $K$-level codebook,
+\begin{align}
+\gamma(\bm\theta,Q(\bm\theta))&\leq\min\!\left\{\frac{\pi^2}{4},\frac{N^2\pi^2}{4K^2}\right\},
+\label{eq:uniform_global_bound}\\
+\gamma(\bm\theta,\widehat Q(\bm\theta))&\leq\min\!\left\{\frac{\pi^2}{4},\frac{N^2}{4}\left(\frac{\pi}{K}+\varepsilon_{\rm tie}\right)^2\right\}.
+\label{eq:numerical_uniform_bound}
+\end{align}
+\end{proposition}
+
+Equation~\eqref{eq:numerical_uniform_bound} provides a deterministic worst-case guarantee, yet it saturates at the universal projective diameter $\pi^2/4\approx 2.467$ whenever $N\geq K$ (since $\frac{N^2\pi^2}{4K^2}\geq\frac{\pi^2}{4}\iff N\geq K$)---which already holds across $K\in\{4,8,16\}$ at $N=16$ and across every multi-qubit circuit $n\geq 4$ at $K=8$. Empirically, however, unregularized post-training projection grows linearly with $N$ rather than saturating quadratically, because worst-case path lengths assume maximally coherent additive phase errors across all $N$ coordinates and neglect parameter-manifold redundancy and local metric curvature. Remark~\ref{rem:qgt_scaling} provides a conditional second-order model of this scaling through the local quantum geometric tensor.
+
+\begin{remark}[Conditional local QGT-trace scaling]\label{rem:qgt_scaling}
+Let $G(x;\bm\theta)=\operatorname{Re}\mathcal Q(x;\bm\theta)$ denote the local Fubini--Study metric tensor, with entries $G_{ij}(x;\bm\theta)=\operatorname{Re}(\langle\partial_i\psi|\partial_j\psi\rangle-\langle\partial_i\psi|\psi\rangle\langle\psi|\partial_j\psi\rangle)=\frac14\mathcal F_{ij}(x;\bm\theta)$, where $\mathcal F=4G$ is the pure-state quantum Fisher information matrix (distinct from the scalar map $g$). For small circular quantization offsets $\bm\delta=\wrap_{[-\pi,\pi)}(\widehat Q(\bm\theta)-\bm\theta)$, expanding the projective overlap gives
+\begin{equation}
+\dfs^2\!\left(\psi(x;\bm\theta),\psi(x;\bm\theta+\bm\delta)\right)
+=\bm\delta^\top G(x;\bm\theta)\bm\delta+O(\|\bm\delta\|_2^3)
+\leq\lambda_{\max}\!\left(G(x;\bm\theta)\right)\|\bm\delta\|_2^2+O(\|\bm\delta\|_2^3).
+\label{eq:qgt_local}
+\end{equation}
+For single-occurrence Pauli generators $P_i/2$ in $U=U_{>i}e^{-i\theta_i P_i/2}U_{<i}$, every diagonal variance satisfies $G_{ii}(x;\bm\theta)=\operatorname{Var}_{\psi(x;\bm\theta)}(U_{>i}(P_i/2)U_{>i}^\dagger)\leq 1/4$, so $\operatorname{Tr}(G(x;\bm\theta))\leq N/4$. Under the conditional modeling assumptions that unaligned quantization residuals act as centered, weakly correlated offsets roughly uniform on $[-\pi/K,\pi/K]$ with $\mathbb E[\delta_i^2]=\pi^2/(3K^2)$ and negligible $O(\|\bm\delta\|_2^3)$ remainder, off-diagonal cross-terms vanish in expectation and local Quantum Shock scales linearly in $\operatorname{Tr}(G)$ and $N$:
+\begin{equation}
+\mathbb E_{\bm\delta}[\gamma(\bm\theta,\bm\theta+\bm\delta)]
+\approx\frac{\pi^2}{3K^2}\mathbb E_x[\operatorname{Tr}G(x;\bm\theta)]
+=\frac{\pi^2}{12K^2}\mathbb E_x[\operatorname{Tr}\mathcal F(x;\bm\theta)]
+\leq\frac{\pi^2 N}{12K^2}.
+\label{eq:qgt_trace_scaling}
+\end{equation}
+At $K=8$, the analytical trace ceiling $\pi^2 N/(12K^2)$ evaluates to $0.2056$ at $n=4$ ($N=16$) and $0.6169$ at $n=12$ ($N=48$), framing \texttt{Circular-PTQ}'s observed linear growth ($0.1428$, $0.1281$, and $0.1153$ on primary $n=4$ tasks; $0.13\text{--}0.16$ at $n=4$ to $0.32\text{--}0.39$ at $n=12$ on extended datasets, where redundant or task-inactive directions keep $\operatorname{Tr}(G)<N/4$ without requiring per-checkpoint numerical evaluation of $\operatorname{Tr}(G)$). Importantly, Eq.~\eqref{eq:qgt_trace_scaling} is a conditional approximation: higher-order $O(\|\bm\delta\|_2^3)$ terms become non-negligible at coarse $K=4$, and T-CQ deliberately violates the uniform-residual assumption by contracting $\|\bm\delta\|_2^2$ deep inside each Voronoi cell prior to projection, suppressing local shock one to two orders of magnitude below this linear trace scale.
+\end{remark}

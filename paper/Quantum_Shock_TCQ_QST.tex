@@ -1,0 +1,85 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.5em}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@dblfptop}{0pt}
+\makeatother
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\bm}[1]{\vec{#1}}
+\newcommand{\dfs}{d_{\mathrm{FS}}}
+\newcommand{\abures}{A_{\mathrm B}}
+\newcommand{\gammab}{\gamma_{\mathrm B}}
+\newcommand{\dsone}{d_{S^1}}
+\newcommand{\gammaloc}{\gamma_{\mathrm{loc}}}
+\newcommand{\gammaref}{\gamma_{\mathrm{ref}}}
+\newcommand{\gammadrift}{\gamma_{\mathrm{drift}}}
+\DeclareMathOperator{\wrap}{wrap}
+
+\title{\Large\bfseries Quantum Shock and Train-Time Constrained Quantization: A Geometric Study of Finite-Resolution Variational Quantum Circuits}
+
+\author{%
+Vinayak Kumar Singh$^{1}$, Jyotsna Rani$^{2}$, and Ganesh Prasad$^{1}$\\[0.5em]
+{\footnotesize $^{1}$Department of Electronics and Communication Engineering, National Institute of Technology Silchar, Assam, India}\\
+{\footnotesize $^{2}$Department of Electronics and Electrical Engineering, Indian Institute of Technology Guwahati, Assam, India}\\
+{\footnotesize E-mail: \texttt{vinayak\_pg\_25@ece.nits.ac.in}, \texttt{r.jyotsna@iitg.ac.in}, \texttt{gpkeshri@ece.nits.ac.in}}%
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/sec0_abstract}
+
+\input{sections/sec1_intro}
+\input{sections/sec2_background}
+\input{sections/sec3_geometry}
+\input{sections/sec4_theory}
+\input{sections/sec5_tcq}
+\input{sections/sec6_methods}
+\input{sections/sec7_results}
+\input{sections/sec8_discussion}
+\input{sections/sec9_conclusions}
+
+\appendix
+\renewcommand{\theHtable}{\thesection.\arabic{table}}
+\renewcommand{\theHfigure}{\thesection.\arabic{figure}}
+\input{sections/app_audit}
+\input{sections/app_proofs}
+
+\FloatBarrier
+\bibliographystyle{iopart-num}
+\bibliography{references}
+
+\end{document}

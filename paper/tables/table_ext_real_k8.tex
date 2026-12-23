@@ -1,0 +1,45 @@
+\begin{table*}[t]
+\caption{Extended real-dataset validation at $K=8$ ($n=4$, strict train-fold PCA-4) on Breast Cancer ($569$ samples; $340/86/143$ split), MNIST 3 vs.\ 6 ($1{,}000$ samples; $600/150/250$ split), and UCI Optical Digits 3 vs.\ 8 ($357$ samples; $213/54/90$ split) over ten matched seeds. Reported are noiseless statevector accuracy (mean $\pm$ sample SD), $\gamma_{\mathrm{map}}$ ($\mathrm{rad}^2$), and $\gamma_{\mathrm{ref}}$ ($\mathrm{rad}^2$), alongside 5-qubit \texttt{FakeManilaV2} exact \texttt{density\_matrix} $\gamma_{\mathrm{B,loc}}$ ($\mathrm{rad}^2$) and $4{,}096$-shot accuracy. \texttt{STE-QAT-11} uses a matched nominal $11$-candidate search budget; \texttt{T-CQ-Relax} applies $S=3$, $\alpha=0.5$ stepping.}
+\label{tab:ext_real_k8}
+\centering
+{\fontsize{6.5}{7.8}\selectfont
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll ccccc @{}}
+\toprule
+ & & \multicolumn{3}{c}{Noiseless statevector} & \multicolumn{2}{c}{\texttt{FakeManilaV2}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-7}
+Dataset & Method & Acc. & $\gamma_{\mathrm{map}}$ & $\gamma_{\mathrm{ref}}$ & $\gamma_{\mathrm{B,loc}}$ & $4{,}096$-shot Acc. \\
+\midrule
+Breast Cancer & Continuous & $0.908\pm0.022$ & $0.0000$ & $0.0000$ & $0.0000$ & $0.912$ \\
+ & Circular-PTQ & $0.911\pm0.050$ & $0.1365$ & $0.1365$ & $0.1007$ & $0.906$ \\
+ & Euclidean-PTQ & $0.910\pm0.045$ & $0.1741$ & $0.1741$ & $0.1288$ & $0.906$ \\
+ & STE-QAT & $0.902\pm0.033$ & $0.2109$ & $1.1249$ & $0.1564$ & $0.903$ \\
+ & STE-QAT-11 & $0.902\pm0.015$ & $0.1515$ & $0.5774$ & $0.1125$ & $0.905$ \\
+ & SinReQ-$\tau_0$ & $0.927\pm0.026$ & $0.0175$ & $0.5664$ & $0.0134$ & $0.923$ \\
+ & Bhattacharjee-StochQAT & $0.928\pm0.025$ & $0.1902$ & $0.4577$ & $0.1400$ & $0.922$ \\
+ & T-CQ & $0.893\pm0.066$ & $0.0313$ & $0.2324$ & $0.0230$ & $0.891$ \\
+ & T-CQ-Relax & $0.893\pm0.066$ & $0.0005$ & $0.2324$ & $0.0004$ & $0.891$ \\
+\midrule
+MNIST 3 vs. 6 (1k) & Continuous & $0.970\pm0.009$ & $0.0000$ & $0.0000$ & $0.0000$ & $0.971$ \\
+ & Circular-PTQ & $0.950\pm0.039$ & $0.1389$ & $0.1389$ & $0.1017$ & $0.952$ \\
+ & Euclidean-PTQ & $0.934\pm0.088$ & $0.2047$ & $0.2047$ & $0.1496$ & $0.938$ \\
+ & STE-QAT & $0.938\pm0.094$ & $0.1577$ & $0.5278$ & $0.1173$ & $0.939$ \\
+ & STE-QAT-11 & $0.968\pm0.012$ & $0.1315$ & $0.3810$ & $0.0990$ & $0.969$ \\
+ & SinReQ-$\tau_0$ & $0.964\pm0.012$ & $0.0329$ & $0.5047$ & $0.0256$ & $0.964$ \\
+ & Bhattacharjee-StochQAT & $0.960\pm0.018$ & $0.1574$ & $0.5880$ & $0.1162$ & $0.959$ \\
+ & T-CQ & $0.966\pm0.011$ & $0.0180$ & $0.2313$ & $0.0136$ & $0.967$ \\
+ & T-CQ-Relax & $0.966\pm0.011$ & $0.0003$ & $0.2313$ & $0.0002$ & $0.967$ \\
+\midrule
+UCI Digits 3 vs. 8 & Continuous & $0.941\pm0.025$ & $0.0000$ & $0.0000$ & $0.0000$ & $0.941$ \\
+ & Circular-PTQ & $0.927\pm0.024$ & $0.1363$ & $0.1363$ & $0.1004$ & $0.931$ \\
+ & Euclidean-PTQ & $0.913\pm0.044$ & $0.1982$ & $0.1982$ & $0.1439$ & $0.921$ \\
+ & STE-QAT & $0.933\pm0.026$ & $0.1923$ & $0.7397$ & $0.1378$ & $0.933$ \\
+ & STE-QAT-11 & $0.944\pm0.033$ & $0.1486$ & $0.5399$ & $0.1096$ & $0.944$ \\
+ & SinReQ-$\tau_0$ & $0.923\pm0.025$ & $0.0375$ & $0.4056$ & $0.0285$ & $0.927$ \\
+ & Bhattacharjee-StochQAT & $0.927\pm0.028$ & $0.1437$ & $0.6061$ & $0.1044$ & $0.929$ \\
+ & T-CQ & $0.929\pm0.028$ & $0.0101$ & $0.2483$ & $0.0077$ & $0.931$ \\
+ & T-CQ-Relax & $0.929\pm0.028$ & $0.0002$ & $0.2483$ & $0.0001$ & $0.931$ \\
+\bottomrule
+\end{tabular*}}
+\end{table*}

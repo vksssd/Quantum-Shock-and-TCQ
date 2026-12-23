@@ -1,0 +1,59 @@
+{
+  "dataset": "breast_cancer",
+  "n": 12,
+  "K": 8,
+  "split_tag": "bc_std_pca12",
+  "methods": {
+    "Continuous": {
+      "noiseless_test_acc": 0.916083916083916,
+      "gamma_map": 0.0,
+      "gamma_ref": 0.0
+    },
+    "Circular-PTQ": {
+      "noiseless_test_acc": 0.8531468531468531,
+      "gamma_map": 0.3712294399738312,
+      "gamma_ref": 0.3712294399738312
+    },
+    "Euclidean-PTQ": {
+      "noiseless_test_acc": 0.8391608391608392,
+      "gamma_map": 0.5266599059104919,
+      "gamma_ref": 0.5266599059104919
+    },
+    "Prior-CKM-PTQ": {
+      "noiseless_test_acc": 0.8391608391608392,
+      "gamma_map": 0.4050830900669098,
+      "gamma_ref": 0.4050830900669098
+    },
+    "STE-QAT-11": {
+      "noiseless_test_acc": 0.9370629370629371,
+      "gamma_map": 0.6707751750946045,
+      "gamma_ref": 1.2528001070022583
+    },
+    "SinReQ-tau0": {
+      "noiseless_test_acc": 0.8461538461538461,
+      "gamma_map": 0.22704912722110748,
+      "gamma_ref": 2.1304948329925537
+    },
+    "Bhattacharjee-StochQAT": {
+      "noiseless_test_acc": 0.8461538461538461,
+      "gamma_map": 0.49744611978530884,
+      "gamma_ref": 2.171555995941162
+    },
+    "NI-QAT": {
+      "noiseless_test_acc": 0.8041958041958042,
+      "gamma_map": 0.43602341413497925,
+      "gamma_ref": 2.3275508880615234
+    },
+    "T-CQ": {
+      "noiseless_test_acc": 0.8531468531468531,
+      "gamma_map": 0.3571346402168274,
+      "gamma_ref": 0.3712294399738312
+    },
+    "T-CQ-Relax": {
+      "noiseless_test_acc": 0.8531468531468531,
+      "gamma_map": 0.006064756773412228,
+      "gamma_ref": 0.3712294399738312
+    }
+  },
+  "elapsed_train_s": 589.4299066998065
+}

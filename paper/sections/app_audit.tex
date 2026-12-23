@@ -1,0 +1,65 @@
+\section{Numerical Reproducibility, Relaxation Verification, and Supplementary Audit Tables}\label{app:audit}
+
+\subsection{Automated Primary Numerical Audit and Cross-Checks}\label{app:num_audit}
+Every displayed aggregate in Section~\ref{results} was independently recomputed from the ten per-seed records using sample standard deviation ($\mathrm{ddof}=1$). An automated audit executed $7{,}532$ finite numerical checks over the $1{,}350$ stored $(\text{dataset},K,\text{seed},\text{method})$ records ($3\text{ datasets}\times 3\text{ }K\text{-values}\times 10\text{ seeds}\times 5\text{ methods}=450$ conditions across three comparison paths), explicitly verifying:
+\begin{itemize}
+\item $1{,}350$ pure-state observable-MSE inequalities (Eq.~\eqref{eq:mse_bound} of Theorem~\ref{thm:observable});
+\item $1{,}350$ universal infidelity-equivalence bounds (Eq.~\eqref{eq:infidelity_equivalence} of Proposition~\ref{prop:infidelity});
+\item $450$ Minkowski upper bounds (Eq.~\eqref{eq:gamma_decomposition}); and
+\item strict train, validation, and test split sizes, matched random seeds, test-accuracy granularity, strict validation-only checkpoint and schedule selection (verifying test folds were excluded from selection), and numerical reproducibility of $105$ unaffected $K=8$ checkpoints within $2\times 10^{-6}$ (recalculating T-CQ state metrics wherever the 7-decimal validation bucket selected an updated checkpoint).
+\end{itemize}
+Separately, in the Qiskit Aer and hardware-emulation verification suites, $1{,}530/1{,}530$ four-qubit noiseless evaluations matched \texttt{AerSimulator(method="statevector")} within $\max|\Delta\langle Z_0\rangle|=9.94\times 10^{-7}$ and $\max|\Delta\gamma|=9.06\times 10^{-7}$, passing all $1{,}530/1{,}530$ pure-state and $510/510$ \texttt{FakeManilaV2} density-matrix mixed-state checks, as well as $450/450$ finite-shot margin checks and $360/360$ quantized RMS checks under Corollary~\ref{cor:shots}. In the multi-qubit scaling suite ($n\in\{4,\dots,12\}$), $225/225$ fused block-Kronecker PyTorch evaluations matched \texttt{AerSimulator} within $\max|\Delta\langle Z_0\rangle|=2.14\times 10^{-6}$ and $\max|\Delta\gamma|=2.34\times 10^{-6}$, passing all $675/675$ pure-state and $405/405$ \texttt{FakeKolkataV2} density-matrix checks. Table~\ref{tab:paired_k8} provides the complete four-qubit $K=8$ paired ten-seed intervals and win/tie/loss counts summarized in Section~\ref{sec:res_k8}.
+
+\input{tables/table_paired_k8.tex}
+
+\subsection{Tie-Breaking (\texorpdfstring{$\varepsilon_{\mathrm{tie}}=10^{-12}\text{ rad}$}{epsilon-tie = 1e-12 rad}) and Relaxation Verification}\label{app:relax_audit}
+Lemma~\ref{lem:relaxation} was verified numerically at $K=8$, $\alpha=0.5$, and $S=3$ across $20{,}000$ random rotation angles and all eight analytical Voronoi midpoints under the offline floating-point tie rule $\widehat Q$ with $\varepsilon_{\rm tie}=10^{-12}\text{ rad}$ (Eq.~\eqref{eq:numerical_quantizer}). Across all $20{,}008$ test inputs, zero exported codewords changed ($100\%$ preservation) and the maximum deviation from the exact residual contraction factor $(1-\alpha)^S=1/8$ remained below $2\times 10^{-12}$. As noted in Section~\ref{geometry}, this empirical check validates the finite test grid and does not convert $\widehat Q$ into an exact nearest-neighbor map on arbitrary near-tie floating-point inputs. Across end-to-end training runs, applying fixed-target circular relaxation (\texttt{T-CQ-Relax}, $S=3$, $\alpha=0.5$) preserved $100\%$ of exact exported codewords in $180/180$ four-qubit runs (mean circular distance ratio $0.1250$, $\max = 0.1429$) and $75/75$ multi-qubit runs (mean ratio $0.1250$, keeping cell-mean $\gamma_{\rm map}\le 0.0020$ and \texttt{FakeKolkataV2} $\gamma_{\mathrm{B,loc}}\le 0.0009$) with identical test accuracy and $\gammaref$.
+
+\subsection{Schedule Validation Modes and Sensitivity}\label{app:schedule_sensitivity}
+Tables~\ref{tab:schedule_modes} and~\ref{tab:sensitivity_k8} document the validation-selected T-CQ schedule distributions across $K\in\{4,8,16\}$ and the full 11-schedule validation sensitivity at $K=8$ over ten matched seeds, showing that multiple schedules attain nearly indistinguishable validation accuracy while yielding distinct circular codebook distances.
+
+\input{tables/table_schedule_modes.tex}
+\input{tables/table_full_sensitivity_k8.tex}
+
+\subsection{Reproducibility Provenance and IBM Heron Job Manifest}\label{app:provenance}
+All primary simulations, Qiskit Aer verifications, hardware emulations, and physical \texttt{ibm\_fez} experiments are archived as reproducible scripts under \texttt{qiskit\_verification/}:
+\begin{itemize}
+\item \textbf{Core statevectors, quantizers, and data loaders:} \texttt{vqc\_core.py}, \texttt{datasets.py}.
+\item \textbf{Primary four-qubit, Aer, \texttt{FakeManilaV2}, and convergence:} \texttt{run\_all.py}, \texttt{aer\_noiseless.py}, \texttt{aer\_hardware.py},\\ \texttt{finalize\_k8\_artifacts.py}, \texttt{generate\_convergence\_and\_verify\_tables.py}.
+\item \textbf{Extended ablations and larger real datasets:}\\ \texttt{run\_extended\_ablations\_and\_real\_datasets.py}.
+\item \textbf{Multi-qubit \texttt{FakeKolkataV2} scaling:} \texttt{run\_multi\_qubit\_ablation.py}.
+\item \textbf{Exact $\chi\le 16$ MPO-MPS, \texttt{ibm\_fez} execution, and plots:}\\ \texttt{run\_heron\_r2\_qpu.py}, \texttt{push\_qpu\_batches.py}, \texttt{push\_stage4.py},\\ \texttt{push\_v2\_final.py}, \texttt{make\_plots.py}.
+\end{itemize}
+Table~\ref{tab:ibm_fez_provenance} records the complete \texttt{ibm\_fez} \texttt{SamplerV2} batch manifest across Pass~1 ($1{,}531$ ISA circuits, $1{,}567{,}744$ shots, 2026-12-06 09:22:07 to 09:39:02 UTC) and Pass~2 ($477$ ISA circuits, $488{,}448$ shots, 2026-12-06 10:19:13 to 10:19:16 UTC, collected 10:21:49 UTC), covering active readout qubits $q_0\in\{68,\allowbreak 84,\allowbreak 98,\allowbreak 114,\allowbreak 117,\allowbreak 140,\allowbreak 146,\allowbreak 151\}$ at $1{,}024$ shots per circuit.
+
+\begin{table}[htbp]
+\caption{Complete IBM Heron~r2 (\texttt{ibm\_fez}) \texttt{SamplerV2} batch job manifest ($2{,}008$ submitted ISA circuits, $2{,}056{,}192$ total shots at $1{,}024$ shots/circuit, \texttt{optimization\_level=3}, \texttt{seed\_transpiler=42}; Pass~1 executed 2026-12-06 09:22--09:39~UTC, Pass~2 executed 2026-12-06 10:19--10:22~UTC).}
+\label{tab:ibm_fez_provenance}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+{\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll c l @{}}
+\toprule
+Pass & IBM Quantum Job ID & Circuits (Slice) & Workload and Calibration Coverage \\
+\midrule
+Pass 1 & \texttt{dcaiifo6hquc73a7ihr0} & $195$ (\texttt{[0:195]})     & Stage 1: MNIST $n=20,24$; Breast Cancer $n=20$ \\
+       & \texttt{dcaiig247qes73bl54b0} & $2$   (\texttt{[195:197]})   & Stage 3: $2\times 2$ readout calibration (\texttt{phys\_q0}) \\
+       & \texttt{dcaikaco36ts73d46fqg} & $195$ (\texttt{[197:392]})   & Stage 1 ($180$: MNIST $4$q, BC $4,30$q) + Stage 2 ($15$: Digits $16$q) \\
+       & \texttt{dcaikao6hquc73a7ik30} & $51$  (\texttt{[392:443]})   & Stage 2 ($45$: Digits $n=16$) + Stage 3 cal ($6$) \\
+       & \texttt{dcaimko6hquc73a7in0g} & $77$  (\texttt{[443:520]})   & Stage 1 ($75$: MNIST $n=8$) + Stage 3 cal ($2$) \\
+       & \texttt{dcaink4o36ts73d46jsg} & $195$ (\texttt{[520:715]})   & Stage 1 ($120$: MNIST $16$q, BC $12$q) + Stage 2 ($75$: Digits $12$q, $K=4,8$) \\
+       & \texttt{dcainkkaia7s73erdvk0} & $107$ (\texttt{[715:822]})   & Stage 2 ($105$: Digits $n=12, K=4,8$) + Stage 3 cal ($2$) \\
+       & \texttt{dcaio24aia7s73ere03g} & $75$  (\texttt{[822:897]})   & Stage 1: MNIST $n=12$ \\
+       & \texttt{dcaiobo6hquc73a7ipdg} & $75$  (\texttt{[897:972]})   & Stage 2: Digits $n=12, K=16$ \\
+       & \texttt{dcaip14o36ts73d46lg0} & $195$ (\texttt{[972:1167]})  & Stage 4 comparison: MNIST $n=4\text{--}24$, BC $n=4\text{--}30$ \\
+       & \texttt{dcaip1ko36ts73d46li0} & $195$ (\texttt{[1167:1362]}) & Stage 4 comparison \\
+       & \texttt{dcaip2co36ts73d46lj0} & $169$ (\texttt{[1362:1531]}) & Stage 4 comparison ($165$) + Stage 3 cal ($4$) \\
+\midrule
+Pass 2 & \texttt{dcajd8247qes73bl65sg} & $195$ (\texttt{[0:195]})     & Stage 1/2/4 updated \texttt{dep} ($165$) + Stage 1 \texttt{raw} ($30$) \\
+       & \texttt{dcajd8kaia7s73ereq70} & $195$ (\texttt{[195:390]})   & Stage 1 \texttt{raw} ($120$) + Stage 2 \texttt{dep} ($75$) \\
+       & \texttt{dcajd9247qes73bl65u0} & $87$  (\texttt{[390:477]})   & Stage 2 \texttt{dep} ($15$) + Stage 5 baselines ($60$) + Stage 3 cal ($12$) \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+\FloatBarrier

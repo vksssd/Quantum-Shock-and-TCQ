@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\caption{Four-qubit noiseless statevector paired ten-seed differences at $K=8$ (\texttt{T-CQ} minus baseline) with nominal two-sided 95\% $t$ intervals ($9$ degrees of freedom). Accuracy W/T/L lists seed-wise win/tie/loss counts for \texttt{T-CQ}; $\gamma_{\mathrm{map}}$ and $\gamma_{\mathrm{ref}}$ differences are in $\mathrm{rad}^2$ (for \texttt{STE-QAT}, $\gamma_{\mathrm{map}}$ is the latent-to-export diagnostic).}
+\label{tab:paired_k8}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+{\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll cc @{}}
+\toprule
+Dataset & Baseline & Accuracy difference & Accuracy W/T/L \\
+\midrule
+Two Moons & Circular-PTQ & $-0.006\,[-0.016,+0.004]$ & 0/8/2 \\
+ & STE-QAT & $+0.022\,[-0.030,+0.074]$ & 5/0/5 \\
+\cmidrule(lr){2-4}
+Iris & Circular-PTQ & $+0.016\,[-0.031,+0.063]$ & 1/8/1 \\
+ & STE-QAT & $+0.008\,[-0.010,+0.026]$ & 3/6/1 \\
+\cmidrule(lr){2-4}
+MNIST 3 vs. 6 & Circular-PTQ & $+0.004\,[-0.002,+0.010]$ & 2/8/0 \\
+ & STE-QAT & $+0.004\,[-0.011,+0.019]$ & 2/6/2 \\
+\midrule
+Dataset & Baseline & $\gamma_{\mathrm{map}}$ difference & $\gamma_{\mathrm{ref}}$ difference \\
+\midrule
+Two Moons & Circular-PTQ & $-0.1318\,[-0.1754,-0.0881]$ & $+0.181\,[-0.061,+0.422]$ \\
+ & STE-QAT & $-0.1868\,[-0.2284,-0.1452]$ & $-0.900\,[-1.452,-0.348]$ \\
+\cmidrule(lr){2-4}
+Iris & Circular-PTQ & $-0.0986\,[-0.1402,-0.0571]$ & $+0.100\,[-0.051,+0.250]$ \\
+ & STE-QAT & $-0.1670\,[-0.2326,-0.1015]$ & $-0.837\,[-1.192,-0.482]$ \\
+\cmidrule(lr){2-4}
+MNIST 3 vs. 6 & Circular-PTQ & $-0.1049\,[-0.1393,-0.0705]$ & $+0.064\,[-0.002,+0.130]$ \\
+ & STE-QAT & $-0.1790\,[-0.1996,-0.1584]$ & $-0.805\,[-1.108,-0.502]$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}

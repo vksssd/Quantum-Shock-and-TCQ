@@ -1,0 +1,22 @@
+\begin{table}[t]
+\caption{Curvature-normalized \texttt{Scaled-T-CQ} ($\lambda_{\max}(K)=\lambda_{\max}^{(8)}(8/K)^2$) versus unscaled \texttt{T-CQ} at $K\in\{4,16\}$ on the four-qubit benchmarks ($n=4$, ten-seed noiseless statevector means; $\gamma_{\mathrm{map}}$ in $\mathrm{rad}^2$). Both methods coincide identically at $K=8$.}
+\label{tab:ext_scaled_tcq}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+{\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll cccc @{}}
+\toprule
+Dataset & $K$ & T-CQ Acc. & Scaled-T-CQ Acc. & T-CQ $\gamma_{\mathrm{map}}$ & Scaled-T-CQ $\gamma_{\mathrm{map}}$ \\
+\midrule
+Two Moons & $4$ & $0.832$ & $0.832$ & $0.0291$ & $0.0185$ \\
+ & $16$ & $0.862$ & $0.858$ & $0.0001$ & $0.0042$ \\
+\midrule
+Iris & $4$ & $0.868$ & $0.868$ & $0.1424$ & $0.0652$ \\
+ & $16$ & $0.956$ & $0.960$ & $0.0063$ & $0.0084$ \\
+\midrule
+MNIST 3 vs. 6 & $4$ & $0.950$ & $0.950$ & $0.0159$ & $0.0035$ \\
+ & $16$ & $0.958$ & $0.958$ & $0.0036$ & $0.0055$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}

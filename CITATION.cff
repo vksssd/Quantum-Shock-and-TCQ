@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Quantum Shock and Train-Time Constrained Quantization: A Geometric Study of Finite-Resolution Variational Quantum Circuits"
+message: "If you use this code, data, or saved checkpoints, please cite this work as below."
+type: software
+authors:
+  - family-names: Singh
+    given-names: Vinayak Kumar
+    affiliation: "Department of Electronics and Communication Engineering, National Institute of Technology Silchar, Assam, India"
+    email: "vinayak_pg_25@ece.nits.ac.in"
+  - family-names: Rani
+    given-names: Jyotsna
+    affiliation: "Department of Electronics and Electrical Engineering, Indian Institute of Technology Guwahati, Assam, India"
+    email: "r.jyotsna@iitg.ac.in"
+  - family-names: Prasad
+    given-names: Ganesh
+    affiliation: "Department of Electronics and Communication Engineering, National Institute of Technology Silchar, Assam, India"
+    email: "gpkeshri@ece.nits.ac.in"
+license: MIT
+date-released: "2026-12-23"
+keywords:
+  - variational quantum circuits
+  - quantum state geometry
+  - Fubini-Study distance
+  - Bures angle
+  - parameter quantization
+  - IBM Heron
+  - Qiskit

@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\caption{Full $11$-schedule validation sensitivity of \texttt{T-CQ} at $K=8$ on the four-qubit ($N=16$-angle) primary benchmarks over ten matched seeds ($60\%/15\%/25\%$ splits; held-out test folds excluded). Each entry reports the ten-seed mean best hard-deployed validation accuracy (\textit{Val.\ Acc.}) and mean coordinate-wise circular distance to the phase-zero codebook $\frac{1}{N}\sum_{i=1}^N d_{S^1}(\theta_i,\widehat Q_i(\theta_i))$ (\textit{Circ.\ Dist.}, rad) after validation-only checkpoint selection.}
+\label{tab:sensitivity_k8}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+{\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ccc cc cc cc @{}}
+\toprule
+\multicolumn{3}{c}{Schedule} & \multicolumn{2}{c}{Two Moons} & \multicolumn{2}{c}{Iris} & \multicolumn{2}{c}{MNIST 3 vs. 6} \\
+\cmidrule(lr){1-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+$\tau$ & $r$ & $\lambda_{\max}$ & Val.\ Acc. & Circ.\ Dist.\ (rad) & Val.\ Acc. & Circ.\ Dist.\ (rad) & Val.\ Acc. & Circ.\ Dist.\ (rad) \\
+\midrule
+0.4 & 5 & 0.1 & 0.837 & 0.0510 & 0.980 & 0.0513 & 0.960 & 0.0494 \\
+0.4 & 5 & 0.3 & 0.837 & 0.0340 & 0.953 & 0.0248 & 0.960 & 0.0323 \\
+0.4 & 5 & 0.6 & 0.837 & 0.0128 & 0.953 & 0.0273 & 0.957 & 0.0181 \\
+\cmidrule(lr){1-9}
+0.6 & 2 & 0.1 & 0.830 & 0.0506 & 0.973 & 0.0560 & 0.970 & 0.0451 \\
+0.6 & 5 & 0.1 & 0.830 & 0.0514 & 0.973 & 0.0543 & 0.970 & 0.0454 \\
+0.6 & 5 & 0.3 & 0.827 & 0.0418 & 0.973 & 0.0285 & 0.953 & 0.0281 \\
+0.6 & 5 & 0.6 & 0.827 & 0.0365 & 0.973 & 0.0210 & 0.953 & 0.0174 \\
+0.6 & 10 & 0.3 & 0.827 & 0.0419 & 0.973 & 0.0298 & 0.953 & 0.0271 \\
+\cmidrule(lr){1-9}
+0.8 & 5 & 0.1 & 0.823 & 0.0382 & 0.973 & 0.0667 & 0.963 & 0.0511 \\
+0.8 & 5 & 0.3 & 0.823 & 0.0295 & 0.973 & 0.0384 & 0.963 & 0.0360 \\
+0.8 & 5 & 0.6 & 0.823 & 0.0237 & 0.973 & 0.0432 & 0.963 & 0.0254 \\
+\bottomrule
+\end{tabular*}}
+\end{table}

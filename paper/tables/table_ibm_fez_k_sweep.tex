@@ -1,0 +1,37 @@
+\begin{table}[t]
+\caption{Live IBM Heron r2 (\texttt{ibm\_fez}) 12-qubit native heavy-hex cycle ablation on UCI Optical Digits 3 vs.\ 8 ($24$ routed \texttt{cz}, $0$ SWAPs, ISA depth $76$, readout qubit $q_{98}$, $1{,}024$ shots/circuit, seed $42$, $15$ stratified test samples out of $90$ per cell) across $K\in\{4,8,16\}$. Metrics follow $2\times 2$ readout confusion-matrix mitigation: Ideal Acc.\ (exact $\chi\le 16$ MPO-MPS), Mit.\ QPU Acc., hardware sign-flip rate relative to ideal $\operatorname{sgn}_+(z_{\mathrm{id}})$ (Mit.\ Flip), mitigated expectation MAE ($\mathrm{mean}|z_{\mathrm{mit}}-z_{\mathrm{id}}|$, dimensionless on $[-1,1]$), depolarization-slope-compensated residual MAE ($\mathrm{mean}|z_{\mathrm{mit}}-s\,z_{\mathrm{id}}|$), slope $s=\sum z_{\mathrm{id}}z_{\mathrm{mit}}/\sum z_{\mathrm{id}}^2$, and Pearson $r(z_{\mathrm{id}},z_{\mathrm{mit}})$. At $K=4$, \texttt{Circular-PTQ}, \texttt{Euclidean-PTQ}, and \texttt{Bhattacharjee-StochQAT} collapse to near-constant $z_{\mathrm{id}}\approx 0$, leaving $r$ undefined (---) and $s$ degenerate. \texttt{T-CQ} is the sole method sustaining $0.9333$ ($93.3\%$) QPU accuracy and $0.0000$ flip rate across all three resolutions.}
+\label{tab:ibm_fez_k_sweep}
+\centering
+{\fontsize{6.8}{8.0}\selectfont
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} cl ccccccc @{}}
+\toprule
+$K$ & Method & Ideal Acc. & Mit.\ QPU Acc. & Mit.\ Flip & Mit.\ MAE & Resid.\ MAE & Slope $s$ & Pearson $r$ \\
+\midrule
+$4$ & Circular-PTQ & $0.5333$ & $0.4667$ & $0.3333$ & $0.0227$ & $0.0227$ & $0.0000$ & --- \\
+    & Euclidean-PTQ & $0.5333$ & $0.3333$ & $0.7333$ & $0.0304$ & $0.0304$ & $0.0000$ & --- \\
+    & Bhattacharjee-StochQAT & $0.5333$ & $0.6667$ & $0.5333$ & $0.0290$ & $0.0289$ & $593.6718$ & --- \\
+    & SinReQ-$\tau_0$ & $0.9333$ & $0.9333$ & $0.0000$ & $0.2800$ & $0.0246$ & $0.5413$ & $0.9971$ \\
+    & NI-QAT & $0.9333$ & $0.9333$ & $0.0000$ & $0.3169$ & $0.0280$ & $0.4922$ & $0.9952$ \\
+    & STE-QAT-11 & $0.9333$ & $0.9333$ & $0.0000$ & $0.2963$ & $0.0274$ & $0.5278$ & $0.9950$ \\
+    & \textbf{T-CQ} & $\mathbf{0.9333}$ & $\mathbf{0.9333}$ & $\mathbf{0.0000}$ & $0.2983$ & $0.0271$ & $0.5048$ & $\mathbf{0.9957}$ \\
+\midrule
+$8$ & Circular-PTQ & $0.9333$ & $0.9333$ & $0.0000$ & $0.0967$ & $0.0260$ & $0.5211$ & $0.9642$ \\
+    & Euclidean-PTQ & $0.9333$ & $0.9333$ & $0.0000$ & $0.0945$ & $0.0240$ & $0.5355$ & $0.9691$ \\
+    & Bhattacharjee-StochQAT & $1.0000$ & $0.9333$ & $0.0667$ & $0.1323$ & $0.0181$ & $0.4658$ & $0.9907$ \\
+    & SinReQ-$\tau_0$ & $0.9333$ & $0.9333$ & $0.0000$ & $0.0626$ & $0.0256$ & $0.6238$ & $0.9628$ \\
+    & NI-QAT & $0.9333$ & $0.9333$ & $0.0000$ & $0.0664$ & $0.0237$ & $0.4992$ & $0.9225$ \\
+    & STE-QAT-11 & $0.9333$ & $0.8667$ & $0.0667$ & $0.0615$ & $0.0231$ & $0.4519$ & $0.9142$ \\
+    & \textbf{T-CQ} & $\mathbf{0.9333}$ & $\mathbf{0.9333}$ & $\mathbf{0.0000}$ & $0.2894$ & $0.0230$ & $0.5322$ & $\mathbf{0.9965}$ \\
+\midrule
+$16$ & Circular-PTQ & $0.9333$ & $0.9333$ & $0.0000$ & $0.0954$ & $0.0268$ & $0.4679$ & $0.9524$ \\
+     & Euclidean-PTQ & $0.9333$ & $0.9333$ & $0.0000$ & $0.1010$ & $0.0234$ & $0.4422$ & $0.9492$ \\
+     & Bhattacharjee-StochQAT & $0.9333$ & $0.9333$ & $0.0000$ & $0.0226$ & $0.0219$ & $0.9030$ & $0.8220$ \\
+     & SinReQ-$\tau_0$ & $0.9333$ & $0.9333$ & $0.1333$ & $0.1023$ & $0.0275$ & $0.4548$ & $0.9397$ \\
+     & NI-QAT & $0.9333$ & $0.8667$ & $0.0667$ & $0.0296$ & $0.0191$ & $0.3911$ & $0.6023$ \\
+     & STE-QAT-11 & $0.9333$ & $0.9333$ & $0.0000$ & $0.1049$ & $0.0269$ & $0.4947$ & $0.9515$ \\
+     & \textbf{T-CQ} & $\mathbf{0.9333}$ & $\mathbf{0.9333}$ & $\mathbf{0.0000}$ & $0.3076$ & $0.0239$ & $0.4966$ & $\mathbf{0.9967}$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}

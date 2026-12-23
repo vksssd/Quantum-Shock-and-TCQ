@@ -1,0 +1,153 @@
+[
+  {
+    "job_id": "dcaiifo6hquc73a7ihr0",
+    "start": 0,
+    "end": 195,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage1:mnist_3_6:n20:K8",
+      "stage1:mnist_3_6:n24:K8",
+      "stage1:breast_cancer:n20:K8"
+    ]
+  },
+  {
+    "job_id": "dcaiig247qes73bl54b0",
+    "start": 195,
+    "end": 197,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage1:mnist_3_6:n20:K8",
+      "stage1:mnist_3_6:n24:K8",
+      "stage1:breast_cancer:n20:K8"
+    ]
+  },
+  {
+    "job_id": "dcaikaco36ts73d46fqg",
+    "start": 197,
+    "end": 392,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage1:mnist_3_6:n4:K8",
+      "stage1:breast_cancer:n4:K8",
+      "stage1:breast_cancer:n30:K8",
+      "stage2:digits_3_8:n16:K8"
+    ]
+  },
+  {
+    "job_id": "dcaikao6hquc73a7ik30",
+    "start": 392,
+    "end": 443,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage1:mnist_3_6:n4:K8",
+      "stage1:breast_cancer:n4:K8",
+      "stage1:breast_cancer:n30:K8",
+      "stage2:digits_3_8:n16:K8"
+    ]
+  },
+  {
+    "job_id": "dcaimko6hquc73a7in0g",
+    "start": 443,
+    "end": 520,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage1:mnist_3_6:n8:K8"
+    ]
+  },
+  {
+    "job_id": "dcaink4o36ts73d46jsg",
+    "start": 520,
+    "end": 715,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage1:mnist_3_6:n16:K8",
+      "stage1:breast_cancer:n12:K8",
+      "stage2:digits_3_8:n12:K4",
+      "stage2:digits_3_8:n12:K8"
+    ]
+  },
+  {
+    "job_id": "dcainkkaia7s73erdvk0",
+    "start": 715,
+    "end": 822,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage1:mnist_3_6:n16:K8",
+      "stage1:breast_cancer:n12:K8",
+      "stage2:digits_3_8:n12:K4",
+      "stage2:digits_3_8:n12:K8"
+    ]
+  },
+  {
+    "job_id": "dcaio24aia7s73ere03g",
+    "start": 822,
+    "end": 897,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage1:mnist_3_6:n12:K8"
+    ]
+  },
+  {
+    "job_id": "dcaiobo6hquc73a7ipdg",
+    "start": 897,
+    "end": 972,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage2:digits_3_8:n12:K16"
+    ]
+  },
+  {
+    "job_id": "dcaip14o36ts73d46lg0",
+    "start": 972,
+    "end": 1167,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage4_comp:mnist_3_6:n4:K8",
+      "stage4_comp:mnist_3_6:n8:K8",
+      "stage4_comp:mnist_3_6:n12:K8",
+      "stage4_comp:mnist_3_6:n16:K8",
+      "stage4_comp:mnist_3_6:n20:K8",
+      "stage4_comp:mnist_3_6:n24:K8",
+      "stage4_comp:breast_cancer:n4:K8",
+      "stage4_comp:breast_cancer:n12:K8",
+      "stage4_comp:breast_cancer:n20:K8",
+      "stage4_comp:breast_cancer:n30:K8"
+    ]
+  },
+  {
+    "job_id": "dcaip1ko36ts73d46li0",
+    "start": 1167,
+    "end": 1362,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage4_comp:mnist_3_6:n4:K8",
+      "stage4_comp:mnist_3_6:n8:K8",
+      "stage4_comp:mnist_3_6:n12:K8",
+      "stage4_comp:mnist_3_6:n16:K8",
+      "stage4_comp:mnist_3_6:n20:K8",
+      "stage4_comp:mnist_3_6:n24:K8",
+      "stage4_comp:breast_cancer:n4:K8",
+      "stage4_comp:breast_cancer:n12:K8",
+      "stage4_comp:breast_cancer:n20:K8",
+      "stage4_comp:breast_cancer:n30:K8"
+    ]
+  },
+  {
+    "job_id": "dcaip2co36ts73d46lj0",
+    "start": 1362,
+    "end": 1531,
+    "backend": "ibm_fez",
+    "cells": [
+      "stage4_comp:mnist_3_6:n4:K8",
+      "stage4_comp:mnist_3_6:n8:K8",
+      "stage4_comp:mnist_3_6:n12:K8",
+      "stage4_comp:mnist_3_6:n16:K8",
+      "stage4_comp:mnist_3_6:n20:K8",
+      "stage4_comp:mnist_3_6:n24:K8",
+      "stage4_comp:breast_cancer:n4:K8",
+      "stage4_comp:breast_cancer:n12:K8",
+      "stage4_comp:breast_cancer:n20:K8",
+      "stage4_comp:breast_cancer:n30:K8"
+    ]
+  }
+]

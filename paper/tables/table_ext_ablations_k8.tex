@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\caption{Extended baseline and ablation comparison at $K=8$ on the four-qubit benchmarks ($n=4$, ten matched seeds). Reported are noiseless statevector test accuracy (mean $\pm$ sample SD), $\gamma_{\mathrm{map}}$ ($\mathrm{rad}^2$), and $\gamma_{\mathrm{ref}}$ ($\mathrm{rad}^2$), alongside 5-qubit \texttt{FakeManilaV2} exact \texttt{density\_matrix} mixed-state local Bures shock $\gamma_{\mathrm{B,loc}}$ ($\mathrm{rad}^2$) and $4{,}096$-shot test accuracy. Variants include \texttt{T-CQ-Relax} ($S=3$, $\alpha=0.5$), \texttt{SinReQ-$\tau_0$} ($\tau=0$, $6$-schedule grid), \texttt{Shifted-T-CQ} ($\phi=\pi/K$), and \texttt{Theory-Riemannian-TCQ} (task-adaptive $16K$ real centroids); \texttt{Scaled-T-CQ} coincides identically with \texttt{T-CQ} at $K=8$.}
+\label{tab:ext_ablations_k8}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+{\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll ccccc @{}}
+\toprule
+ & & \multicolumn{3}{c}{Noiseless statevector} & \multicolumn{2}{c}{\texttt{FakeManilaV2}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-7}
+Dataset & Method & Acc. & $\gamma_{\mathrm{map}}$ & $\gamma_{\mathrm{ref}}$ & $\gamma_{\mathrm{B,loc}}$ & $4{,}096$-shot Acc. \\
+\midrule
+Two Moons & Continuous & $0.856\pm0.052$ & $0.0000$ & $0.0000$ & $0.0000$ & $0.862$ \\
+ & T-CQ & $0.830\pm0.049$ & $0.0113$ & $0.1879$ & $0.0085$ & $0.830$ \\
+ & T-CQ-Relax & $0.830\pm0.049$ & $0.0002$ & $0.1879$ & $0.0001$ & $0.830$ \\
+ & SinReQ-$\tau_0$ & $0.840\pm0.050$ & $0.0364$ & $0.5788$ & $0.0280$ & $0.836$ \\
+ & Shifted-T-CQ & $0.866\pm0.064$ & $0.1614$ & $0.3657$ & $0.1208$ & $0.858$ \\
+ & Bhattacharjee-StochQAT & $0.798\pm0.052$ & $0.1401$ & $0.6288$ & $0.1037$ & $0.804$ \\
+ & Theory-Riemannian-TCQ & $0.864\pm0.050$ & $0.0002$ & $0.1225$ & $0.0002$ & $0.868$ \\
+\midrule
+Iris & Continuous & $0.984\pm0.034$ & $0.0000$ & $0.0000$ & $0.0000$ & $0.988$ \\
+ & T-CQ & $0.964\pm0.040$ & $0.0060$ & $0.1580$ & $0.0048$ & $0.964$ \\
+ & T-CQ-Relax & $0.964\pm0.040$ & $0.0001$ & $0.1580$ & $0.0001$ & $0.964$ \\
+ & SinReQ-$\tau_0$ & $0.968\pm0.032$ & $0.0317$ & $0.5356$ & $0.0247$ & $0.968$ \\
+ & Shifted-T-CQ & $0.968\pm0.041$ & $0.0920$ & $0.2288$ & $0.0689$ & $0.964$ \\
+ & Bhattacharjee-StochQAT & $0.968\pm0.032$ & $0.1950$ & $0.7332$ & $0.1429$ & $0.968$ \\
+ & Theory-Riemannian-TCQ & $0.968\pm0.045$ & $0.0005$ & $0.0816$ & $0.0003$ & $0.964$ \\
+\midrule
+MNIST 3 vs. 6 & Continuous & $0.960\pm0.043$ & $0.0000$ & $0.0000$ & $0.0000$ & $0.958$ \\
+ & T-CQ & $0.950\pm0.036$ & $0.0122$ & $0.2269$ & $0.0093$ & $0.946$ \\
+ & T-CQ-Relax & $0.950\pm0.036$ & $0.0002$ & $0.2269$ & $0.0001$ & $0.946$ \\
+ & SinReQ-$\tau_0$ & $0.944\pm0.061$ & $0.0289$ & $0.3620$ & $0.0220$ & $0.944$ \\
+ & Shifted-T-CQ & $0.944\pm0.039$ & $0.0547$ & $0.2666$ & $0.0418$ & $0.940$ \\
+ & Bhattacharjee-StochQAT & $0.954\pm0.034$ & $0.1760$ & $0.3613$ & $0.1296$ & $0.950$ \\
+ & Theory-Riemannian-TCQ & $0.954\pm0.038$ & $0.0003$ & $0.1105$ & $0.0002$ & $0.952$ \\
+\bottomrule
+\end{tabular*}}
+\end{table*}

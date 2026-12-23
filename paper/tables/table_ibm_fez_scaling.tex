@@ -1,0 +1,55 @@
+\begin{table}[t]
+\caption{Live \texttt{ibm\_fez} single-seed (seed $42$) proof-of-concept width scaling ($K=8$, $1{,}024$ shots/circuit, $15$ stratified test samples/cell, $2\times 2$ readout mitigation) and paired empirical QPU observable displacement ($N=180$ circuits). \textbf{(a)} Transpiled \texttt{cz} count and ISA depth (Dpt.), plus readout-mitigated QPU accuracy (Mit.), ideal MPO-MPS accuracy (Id.), hardware sign-flip rate (Flp.), depolarization slope $s$, and Pearson $r$ across \texttt{Continuous} (Cont.), \texttt{Circular-PTQ} (C-PTQ), \texttt{STE-QAT-11}, and \texttt{T-CQ} for native heavy-hex cycles ($n\in\{12,20,24\}$, $0$ SWAPs) and SWAP-routed widths ($n\in\{4,8,16,30\}$); dashes indicate baselines not executed on Digits $n=16$. At $n=30$ (Zero-PCA Breast Cancer, $218$ \texttt{cz}), exact $\chi\le 16$ MPO-MPS full-test accuracy ($143$ samples) is $0.9021$ ($90.2\%$) for \texttt{Continuous}, \texttt{Circular-PTQ}, and \texttt{T-CQ}. \textbf{(b)} Paired empirical observable displacement $D_Z = |z(\mathrm{raw})-z(\mathrm{dep})|$ (dimensionless on $[-1,1]$, a single-observable proxy rather than full-state Bures shock) across all $12$ matched $(n,K=8)$ cells comparing \texttt{STE-QAT-11} (\texttt{STE-11}) vs.\ \texttt{T-CQ} for ideal MPO-MPS, raw QPU, and readout-mitigated QPU expectations (exploratory one-sided paired Wilcoxon $W=10{,}985.5$ for mitigated displacement $D_Z^{\mathrm{QPU}}$ across $N=180$ pairs).}
+\label{tab:ibm_fez_scaling}
+\centering
+{\fontsize{6.2}{7.5}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.10}
+\vspace{4pt}
+\textbf{(a) Live \texttt{ibm\_fez} Width Scaling ($K=8$, Readout-Mitigated QPU Metrics; Bold $n$ = Native 0-SWAP Cycle)}\\[2pt]
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c cc cc cccc cccc @{}}
+\toprule
+ & & & & Cont. & C-PTQ & \multicolumn{4}{c}{STE-QAT-11} & \multicolumn{4}{c}{T-CQ} \\
+\cmidrule(lr){7-10} \cmidrule(lr){11-14}
+Dataset & $n$ & \texttt{cz} & Dpt. & Mit. & Mit. & Id. & Mit. & Flp. & Slope/$r$ & Id. & Mit. & Flp. & Slope/$r$ \\
+\midrule
+Breast Cancer & $4$ & $22$ & $46$ & $0.9333$ & $0.9333$ & $0.9333$ & $0.8667$ & $0.0667$ & $0.8329/0.9974$ & $0.8667$ & $0.8000$ & $0.0667$ & $0.8501/0.9973$ \\
+ & $\mathbf{12}$ & $\mathbf{24}$ & $\mathbf{76}$ & $0.9333$ & $0.8000$ & $1.0000$ & $0.9333$ & $0.0667$ & $0.5299/0.9766$ & $0.9333$ & $0.8000$ & $0.1333$ & $0.4337/0.9782$ \\
+ & $\mathbf{20}$ & $\mathbf{40}$ & $\mathbf{124}$ & $0.9333$ & $0.8667$ & $0.9333$ & $0.8000$ & $0.1333$ & $0.1966/0.9097$ & $0.8667$ & $0.8667$ & $0.0000$ & $0.2131/0.9122$ \\
+ & $30$ & $218$ & $455$ & $0.4667$ & $0.6000$ & $0.9333$ & $0.4667$ & $0.6000$ & $0.0044/{-}0.0307$ & $0.9333$ & $0.5333$ & $0.4000$ & $0.0049/{-}0.1207$ \\
+\midrule
+UCI Digits 3--8 & $16$ & $107$ & $230$ & --- & --- & $0.9333$ & $0.8000$ & $0.2667$ & $0.0383/0.5934$ & $0.9333$ & $0.6667$ & $0.2667$ & $0.0373/0.6467$ \\
+\midrule
+MNIST 3--6 & $4$ & $22$ & $46$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.0000$ & $0.0000$ & $0.8643/0.9989$ & $1.0000$ & $1.0000$ & $0.0000$ & $0.8758/0.9985$ \\
+ & $8$ & $40$ & $98$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.0000$ & $0.0000$ & $0.4198/0.9811$ & $1.0000$ & $1.0000$ & $0.0000$ & $0.4231/0.9946$ \\
+ & $\mathbf{12}$ & $\mathbf{24}$ & $\mathbf{76}$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.0000$ & $0.0000$ & $0.5086/0.9967$ & $1.0000$ & $1.0000$ & $0.0000$ & $0.5124/0.9970$ \\
+ & $16$ & $107$ & $230$ & $0.6667$ & $0.9333$ & $1.0000$ & $0.7333$ & $0.2667$ & $0.0393/0.6551$ & $1.0000$ & $0.8000$ & $0.2000$ & $0.0414/0.6829$ \\
+ & $\mathbf{20}$ & $\mathbf{40}$ & $\mathbf{124}$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.0000$ & $0.0000$ & $0.2314/0.9535$ & $1.0000$ & $1.0000$ & $0.0000$ & $0.2649/0.9583$ \\
+ & $\mathbf{24}$ & $\mathbf{48}$ & $\mathbf{148}$ & $0.8667$ & $0.8667$ & $1.0000$ & $0.9333$ & $0.0667$ & $0.1244/0.9196$ & $1.0000$ & $0.5333$ & $0.4667$ & $0.0721/0.4835$ \\
+\bottomrule
+\end{tabular*}\\[5pt]
+\textbf{(b) Empirical Paired QPU Observable Displacement $D_Z^{\mathrm{QPU}}=|z_{\mathrm{QPU}}(\mathrm{raw})-z_{\mathrm{QPU}}(\mathrm{dep})|$ ($12$ Cells, $N=180$, $K=8$)}\\[2pt]
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l cc ccc c @{}}
+\toprule
+Dataset & $n$ & Pairs & Ideal (\texttt{STE-11}/\texttt{T-CQ}) & Raw QPU (\texttt{STE-11}/\texttt{T-CQ}) & Mit.\ QPU (\texttt{STE-11}/\texttt{T-CQ}) & \texttt{T-CQ<STE-11} \\
+\midrule
+Breast Cancer & $4$  & $15$ & $0.1862/0.0889$ & $0.1677/0.0978$ & $0.1703/0.0988$ & Yes \\
+ & $12$ & $15$ & $0.1768/0.1998$ & $0.0887/0.0767$ & $0.0905/0.0783$ & Yes \\
+ & $20$ & $15$ & $0.2937/0.2637$ & $0.0962/0.0725$ & $0.0976/0.0734$ & Yes \\
+ & $30$ & $15$ & $0.0332/0.1239$ & $0.0280/0.0419$ & $0.0286/0.0431$ & No ($218$-\texttt{cz} floor) \\
+\midrule
+UCI Digits 3--8 & $12$ & $15$ & $0.0498/0.0019$ & $0.0375/0.0342$ & $0.0383/0.0350$ & Yes \\
+ & $16$ & $15$ & $0.4841/0.0015$ & $0.0478/0.0297$ & $0.0457/0.0302$ & Yes \\
+\midrule
+MNIST 3--6 & $4$  & $15$ & $0.0995/0.0658$ & $0.0965/0.0462$ & $0.0975/0.0458$ & Yes \\
+ & $8$  & $15$ & $0.1034/0.0750$ & $0.0445/0.0365$ & $0.0451/0.0367$ & Yes \\
+ & $12$ & $15$ & $0.1291/0.0826$ & $0.0775/0.0398$ & $0.0834/0.0407$ & Yes \\
+ & $16$ & $15$ & $0.1276/0.1003$ & $0.0480/0.0400$ & $0.0526/0.0407$ & Yes \\
+ & $20$ & $15$ & $0.2255/0.0964$ & $0.1065/0.0563$ & $0.1092/0.0572$ & Yes \\
+ & $24$ & $15$ & $0.2341/0.0874$ & $0.0542/0.0392$ & $0.0555/0.0403$ & Yes \\
+\midrule
+\textbf{Pooled} & \textbf{All} & $\mathbf{180}$ & $0.1786/0.0989$ & $0.0744/0.0509$ ($p=2.10\times 10^{-5}$) & $\mathbf{0.0762/0.0517}$ ($p=2.48\times 10^{-5}$) & $\mathbf{11/12}$ \textbf{cells} \\
+\bottomrule
+\end{tabular*}}
+\end{table}

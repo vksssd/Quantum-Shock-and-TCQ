@@ -1,0 +1,39 @@
+{
+  "dataset": "breast_cancer",
+  "n": 4,
+  "K": 8,
+  "split_tag": "bc_std_pca4",
+  "methods": {
+    "Continuous": {
+      "noiseless_test_acc": 0.9370629370629371,
+      "gamma_map": 0.0,
+      "gamma_ref": 0.0
+    },
+    "Circular-PTQ": {
+      "noiseless_test_acc": 0.9440559440559441,
+      "gamma_map": 0.29305779933929443,
+      "gamma_ref": 0.29305779933929443
+    },
+    "Euclidean-PTQ": {
+      "noiseless_test_acc": 0.9090909090909091,
+      "gamma_map": 0.32541027665138245,
+      "gamma_ref": 0.32541027665138245
+    },
+    "STE-QAT-11": {
+      "noiseless_test_acc": 0.8951048951048951,
+      "gamma_map": 0.21016104519367218,
+      "gamma_ref": 0.7013879418373108
+    },
+    "SinReQ-tau0": {
+      "noiseless_test_acc": 0.9440559440559441,
+      "gamma_map": 0.044993601739406586,
+      "gamma_ref": 0.19275185465812683
+    },
+    "T-CQ": {
+      "noiseless_test_acc": 0.8531468531468531,
+      "gamma_map": 0.05379876121878624,
+      "gamma_ref": 0.41289156675338745
+    }
+  },
+  "elapsed_train_s": 174.69418539991602
+}

@@ -1,0 +1,39 @@
+{
+  "dataset": "mnist_3_6",
+  "n": 4,
+  "K": 8,
+  "split_tag": "mnist600_pca4",
+  "methods": {
+    "Continuous": {
+      "noiseless_test_acc": 0.98,
+      "gamma_map": 0.0,
+      "gamma_ref": 0.0
+    },
+    "Circular-PTQ": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.11282306909561157,
+      "gamma_ref": 0.11282306909561157
+    },
+    "Euclidean-PTQ": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.1495179533958435,
+      "gamma_ref": 0.1495179533958435
+    },
+    "STE-QAT-11": {
+      "noiseless_test_acc": 0.9733333333333334,
+      "gamma_map": 0.26862549781799316,
+      "gamma_ref": 1.239460825920105
+    },
+    "SinReQ-tau0": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.0018091388046741486,
+      "gamma_ref": 1.920358657836914
+    },
+    "T-CQ": {
+      "noiseless_test_acc": 0.9666666666666667,
+      "gamma_map": 0.002465059282258153,
+      "gamma_ref": 0.11282306909561157
+    }
+  },
+  "elapsed_train_s": 179.762608199846
+}

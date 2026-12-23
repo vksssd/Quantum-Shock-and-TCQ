@@ -1,0 +1,114 @@
+\section{Geometric Formulation}\label{geometry}
+
+\subsection{Periodic Parameter Domain}\label{sec:periodic_domain}
+Let $\mathcal H=(\mathbb C^2)^{\otimes n}$ denote the $n$-qubit Hilbert space and consider a variational circuit preparing the pure state family
+\begin{equation}
+\ket{\psi(x;\bm\theta)}=U(x,\bm\theta)\ket{0}^{\otimes n},
+\qquad \bm\theta\in\mathbb T^N,
+\label{eq:model_state}
+\end{equation}
+where inputs $x$ follow an evaluation distribution and $\mathbb T^N=(S^1)^N$. Equation~\eqref{eq:model_state} specifies the coordinate domain for $N$ independently parameterized, uncontrolled Pauli rotations
+\begin{equation}
+R_P(\theta)=e^{-i\theta P/2}, \qquad R_P(\theta+2\pi)=-R_P(\theta),
+\label{eq:pauli_rotation}
+\end{equation}
+each of which is $2\pi$-periodic in projective Hilbert space, distinct from the topology of the circuit's image manifold where symmetries can identify distant parameter points. For representatives in $[-\pi,\pi)$, define the wrapping map $\wrap_{[-\pi,\pi)}(u)=u-2\pi\lfloor (u+\pi)/(2\pi)\rfloor$ and the intrinsic circular distance
+\begin{equation}
+\dsone(\theta,\phi)=\left|\wrap_{[-\pi,\pi)}(\theta-\phi)\right|.
+\label{eq:circular_distance}
+\end{equation}
+Angles $\theta_1=\pi-\epsilon$ and $\theta_2=-\pi+\epsilon$ therefore have circular distance $\dsone(\theta_1,\theta_2)=2\epsilon$ despite differing by $2\pi-2\epsilon$ in an unwrapped coordinate chart (Fig.~\ref{fig:geometry}).
+
+For an ordered finite codebook $\mathcal C_i=(c_{i,0},\ldots,c_{i,K_i-1})\subset S^1$, the exact circular nearest-codeword projection is defined by
+\begin{equation}
+\begin{aligned}
+d_i^\star(\theta_i)&=\min_{0\leq j<K_i}\dsone(\theta_i,c_{i,j}),\\
+j_i^\star(\theta_i)&=\min\!\left\{j:\dsone(\theta_i,c_{i,j})=d_i^\star(\theta_i)\right\},\\
+Q_i(\theta_i)&=c_{i,j_i^\star(\theta_i)},
+\end{aligned}
+\label{eq:quantizer}
+\end{equation}
+resolving exact Voronoi boundary ties by the smallest codeword index. While exact theorems use $Q_i$, floating-point offline export uses the $\varepsilon_{\rm tie}$-nearest map
+\begin{equation}
+\begin{aligned}
+\widehat Q_i(\theta_i)&=c_{i,\widehat j_i(\theta_i)},\\
+\widehat j_i(\theta_i)&=\min\!\left\{j:\;\dsone(\theta_i,c_{i,j})\leq d_i^\star(\theta_i)+\varepsilon_{\rm tie}\right\},
+\end{aligned}
+\label{eq:numerical_quantizer}
+\end{equation}
+with $\varepsilon_{\rm tie}=10^{-12}\text{ rad}$ to stabilize sub-picoradian floating-point ties without asserting equivalence to exact projection at exact boundaries. All primary and hardware experiments evaluate the ordered phase-zero uniform codebook
+\begin{equation}
+\begin{aligned}
+\mathcal C_K&=(c_0,\ldots,c_{K-1}),\\
+c_j&=\wrap_{[-\pi,\pi)}\!\left(\frac{2\pi j}{K}\right), \quad j=0,\ldots,K-1,
+\end{aligned}
+\label{eq:codebook}
+\end{equation}
+with angular spacing $\Delta_\theta=2\pi/K$ (illustrated for $K=8$, $\Delta_\theta=\pi/4$ in Fig.~\ref{fig:geometry}). Fixing phase zero establishes a common zero-storage reference alphabet across all baselines so that codebook offset cannot confound schedule or optimizer comparisons; calibrated hardware interfaces can alternatively specify fixed per-gate offsets $\phi_i$ directly in Eq.~\eqref{eq:regularizer}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.68\textwidth]{figures/fig_geometry_submission.png}
+\caption{Periodic Pauli-rotation geometry near the $[-\pi,\pi)$ chart boundary. Green circular markers show the common phase-zero $K=8$ deployment codebook ($\Delta_\theta=\pi/4$) used by Circular-PTQ and T-CQ. The red and blue squares ($\theta_1=\pi-\varepsilon$ and $\theta_2=-\pi+\varepsilon$) lie at circular distance $\dsone=2\varepsilon$ along the short green arc on $S^1$, whereas their unwrapped difference $|\theta_1-\theta_2|=2\pi-2\varepsilon$ crosses the chart cut.}
+\label{fig:geometry}
+\end{figure}
+
+\subsection{Assumptions and Scope}\label{sec:assumptions}
+Equations~\eqref{eq:circular_distance}--\eqref{eq:codebook} govern circuits built from single-occurrence, uncontrolled $2\pi$-periodic Pauli rotation gates. Controlled or multi-qubit parameterized gates---such as bounded-angle $R_{ZZ}(\theta)$ interactions---can exhibit distinct periodicities or symmetry quotients and require gate-family-specific domains. Our observable robustness results in Section~\ref{robustness} require only a Hermitian bounded readout observable $O$, an $L$-Lipschitz classical post-processing map $g$, and independent projective measurement shots for the finite-shot extension, whereas the coordinate-to-state bound assumes each parameter appears once per circuit. Pure-state Quantum Shock evaluations use exact noiseless state-vector expectations, while the mixed-state Bures-angle and finite-shot extensions are directly instantiated across Qiskit Aer finite-shot sampling, noisy density-matrix emulations on \texttt{FakeManilaV2} and \texttt{FakeKolkataV2}, and physical IBM Heron (\texttt{ibm\_fez}) QPU execution in Sections~\ref{setup}--\ref{results}.
+
+\subsection{State-Space Quantities}\label{sec:state_quantities}
+Because identical circular coordinate displacements along different gates or inputs can induce markedly unequal physical perturbations on the quantum state manifold, quantization stability must be measured directly in projective Hilbert space. For normalized pure states $\ket{\psi}$ and $\ket{\phi}$, the Fubini--Study geodesic distance is
+\begin{equation}
+\dfs(\psi,\phi)=\arccos|\langle\psi|\phi\rangle|,
+\qquad 0\leq\dfs\leq\frac{\pi}{2},
+\label{eq:fs_distance}
+\end{equation}
+which vanishes if and only if the two vectors lie on the same projective ray. Averaging squared Fubini--Study distance over the input distribution defines the Quantum Shock between two checkpoints $\bm\theta,\bm\phi\in\mathbb T^N$:
+\begin{equation}
+\gamma(\bm\theta,\bm\phi)=\mathbb E_x\!\left[\dfs^2\!\left(\psi(x;\bm\theta),\psi(x;\bm\phi)\right)\right],
+\label{eq:general_gamma}
+\end{equation}
+measured in $\text{rad}^2$. Zero shock signifies exact input-wise state invariance under deployment, whereas larger values quantify greater cumulative distortion. Letting $F_x=|\langle\psi(x;\bm\theta)|\psi(x;\bm\phi)\rangle|^2$ denote pointwise state fidelity and $\bar\iota=\mathbb E_x[1-F_x]$ denote mean infidelity, Proposition~\ref{prop:infidelity} establishes that Quantum Shock is equivalent to mean infidelity up to universal constants.
+
+\begin{proposition}[Quantum Shock and infidelity]\label{prop:infidelity}
+For pure states, letting $d_x=\dfs(\psi(x;\bm\theta),\psi(x;\bm\phi))$,
+\begin{equation}
+\bar\iota=\mathbb E_x[\sin^2 d_x],\qquad
+\boxed{\bar\iota\leq\gamma(\bm\theta,\bm\phi)\leq\frac{\pi^2}{4}\bar\iota}.
+\label{eq:infidelity_equivalence}
+\end{equation}
+\end{proposition}
+
+Proposition~\ref{prop:infidelity} (proved in Appendix~\ref{app:proofs}) shows that Quantum Shock tracks expected infidelity within the universal factor $\pi^2/4\approx 2.467$. Note that $\gamma=\mathbb E_x[\dfs^2]$ itself is \emph{not} a metric because squaring violates the triangle inequality (for example, $\pi^2/16 > \pi^2/64+\pi^2/64$ along colinear states separated by $\pi/8$ and $\pi/4$); rather, the root-mean-square displacement $D_\gamma=\sqrt{\gamma}$ (and its mixed-state counterpart $D_{\rm B}=\sqrt{\gammab}$) is a metric on state families modulo almost-everywhere equality and a pseudometric on parameter space. Because Quantum Shock measures state displacement rather than decision-boundary orientation, lower shock does not automatically guarantee higher classification accuracy; instead, it guarantees tighter control over expectation-value shifts for every bounded observable.
+
+For noisy channels and physical hardware producing density operators $\rho_x$ and $\sigma_x$, we generalize $\dfs$ via the squared Uhlmann fidelity and Bures angle,
+\begin{align}
+F_{\rm U}(\rho,\sigma)&=\left(\operatorname{Tr}\sqrt{\sqrt{\rho}\,\sigma\sqrt{\rho}}\right)^2,\nonumber\\
+\abures(\rho,\sigma)&=\arccos\sqrt{F_{\rm U}(\rho,\sigma)},
+\qquad 0\leq\abures\leq\frac{\pi}{2},
+\end{align}
+and define the mixed-state Quantum Shock $\gammab(\rho,\sigma)=\mathbb E_x[\abures^2(\rho_x,\sigma_x)]$ (writing $\gammab(\bm\theta,\bm\phi):=\gammab(\rho(\bm\theta),\rho(\bm\phi))$ when indexed by checkpoints) alongside mixed-state mean infidelity $\bar\iota_{\rm B}=\mathbb E_x[1-F_{\rm U}(\rho_x,\sigma_x)]$. Because $1-F_{\rm U}=\sin^2\abures$ and $\abures$ is a true metric reducing to $\dfs$ on pure states, both Eq.~\eqref{eq:infidelity_equivalence} and the Minkowski triangle bound extend unchanged to mixed states:
+\begin{equation}
+\bar\iota_{\rm B}\leq\gammab(\rho,\sigma)\leq\frac{\pi^2}{4}\bar\iota_{\rm B}.
+\end{equation}
+
+To separate local deployment stability from optimization-path movement, let $\bm\theta_M^{\rm raw}$ and $\bm\theta_M^{\rm dep}$ denote method $M$'s parameters immediately before and after deterministic export, and let $\bm\theta_{\rm ref}$ be the independently validation-selected continuous reference. We report
+\begin{align}
+\gammaloc(M)&=\gamma(\bm\theta_M^{\rm raw},\bm\theta_M^{\rm dep}),
+\label{eq:gamma_local}\\
+\gammaref(M)&=\gamma(\bm\theta_{\rm ref},\bm\theta_M^{\rm dep}),
+\label{eq:gamma_reference}\\
+\gammadrift(M)&=\gamma(\bm\theta_{\rm ref},\bm\theta_M^{\rm raw}),
+\label{eq:gamma_drift}
+\end{align}
+and analogously evaluate noisy hardware local Bures shock $\gamma_{\mathrm{B,loc}}(M):=\gammab(\rho_M^{\rm raw},\rho_M^{\rm dep})$ under transpiled device noise channels. Here $\gammaloc$ is method $M$'s local Quantum Shock under its final projection, $\gammadrift$ is optimization-path displacement prior to deployment, and $\gammaref$ is end-to-end displacement from the continuous reference. Applying the pointwise triangle inequality for $\dfs$ and Minkowski's inequality in $L^2$ yields
+\begin{equation}
+\sqrt{\gammaref(M)}\leq\sqrt{\gammadrift(M)}+\sqrt{\gammaloc(M)},
+\label{eq:gamma_decomposition}
+\end{equation}
+which is an upper bound rather than an additive decomposition because slack can enter both inequalities. For post-training quantizers, $\bm\theta_M^{\rm raw}=\bm\theta_{\rm ref}$ yields $\gammadrift=0$ and $\gammaloc=\gammaref$. For hard-forward surrogate methods such as STE-QAT that maintain latent parameters $\bm\vartheta$ alongside a hard-quantized forward pass, we additionally track the latent-to-export diagnostic
+\begin{equation}
+\gamma_{\rm map}=\gamma(\bm\vartheta,\widehat Q(\bm\vartheta)),
+\label{eq:gamma_map}
+\end{equation}
+which equals $\gammaloc$ for Continuous, Circular-PTQ, and T-CQ, while measuring latent-to-codebook separation (rather than an active forward switch) for STE-QAT.
